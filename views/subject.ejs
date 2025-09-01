@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= subject %> - السنة <%= year %> - DentalHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🦷 <%= subject %> - السنة <%= year %></h1>
+    <a href="/year/<%= year %>">العودة للسنة</a>
+  </header>
+
+  <main>
+    <button id="uploadBtn">➕ إضافة ملف</button>
+
+    <section class="files">
+      <h2>الملفات</h2>
+      <div class="categories">
+        <h3>محاضرات</h3>
+        <div class="file-cards">
+          <% files.filter(f => f.category === 'Lectures').forEach(file => { %>
+            <div class="file-card">
+              <h4><%= file.originalname %></h4>
+              <p>رفع بواسطة: <%= file.uploader %></p>
+              <a href="/uploads/<%= file.filename %>">تحميل</a>
+            </div>
+          <% }) %>
+        </div>
+
+        <h3>سكاشن</h3>
+        <div class="file-cards">
+          <% files.filter(f => f.category === 'Sections').forEach(file => { %>
+            <div class="file-card">
+              <h4><%= file.originalname %></h4>
+              <p>رفع بواسطة: <%= file.uploader %></p>
+              <a href="/uploads/<%= file.filename %>">تحميل</a>
+            </div>
+          <% }) %>
+        </div>
+
+        <h3>ملخصات</h3>
+        <div class="file-cards">
+          <% files.filter(f => f.category === 'Summaries').forEach(file => { %>
+            <div class="file-card">
+              <h4><%= file.originalname %></h4>
+              <p>رفع بواسطة: <%= file.uploader %></p>
+              <a href="/uploads/<%= file.filename %>">تحميل</a>
+            </div>
+          <% }) %>
+        </div>
+
+        <h3>ملفات إضافية</h3>
+        <div class="file-cards">
+          <% files.filter(f => f.category === 'Additional').forEach(file => { %>
+            <div class="file-card">
+              <h4><%= file.originalname %></h4>
+              <p>رفع بواسطة: <%= file.uploader %></p>
+              <a href="/uploads/<%= file.filename %>">تحميل</a>
+            </div>
+          <% }) %>
+        </div>
+
+        <!-- Add more categories -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Upload Modal -->
+  <div id="uploadModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>رفع ملف جديد</h2>
+      <form id="uploadForm">
+        <label>التصنيف:
+          <select name="category">
+            <option value="Lectures">محاضرات</option>
+            <option value="Sections">سكاشن</option>
+            <option value="Summaries">ملخصات</option>
+            <option value="Additional">ملفات إضافية</option>
+          </select>
+        </label>
+        <label>اسمك:
+          <input type="text" name="uploader" required>
+        </label>
+        <label>اختر ملف:
+          <input type="file" name="file" required>
+        </label>
+        <button type="submit">رفع</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>تم التطوير بواسطة فريق DentalHub</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

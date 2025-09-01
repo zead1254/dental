@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DentalHub - مشاركة ملفات طب الأسنان</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🦷 DentalHub - مشاركة ملفات طب الأسنان</h1>
+  </header>
+
+  <main>
+    <section class="years">
+      <h2>اختر السنة الدراسية</h2>
+      <div class="cards">
+        <% for(let i=1; i<=5; i++) { %>
+          <div class="card">
+            <h3>السنة <%= i %></h3>
+            <a href="/year/<%= i %>">ادخل</a>
+          </div>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>تم التطوير بواسطة فريق DentalHub</p>
+  </footer>
+</body>
+</html>
