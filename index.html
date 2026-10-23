@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Dental Diagnosis Pro — Oral Diagnosis MCQ Platform</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@1.0.0/index.css">
+<style>
+:root{
+  --primary:#1e5fb4;--primary-dark:#174a8f;--primary-light:#e8f1fb;
+  --bg:#f5f7fb;--surface:#ffffff;--surface-2:#f0f3f8;
+  --text:#0f2444;--text-2:#475569;--text-3:#94a3b8;--border:#e2e8f0;
+  --success:#16a34a;--success-light:#dcfce7;--error:#dc2626;--error-light:#fee2e2;
+  --warning:#f59e0b;--warning-light:#fef3c7;
+  --shadow:0 1px 3px rgba(15,36,68,.06),0 4px 12px rgba(15,36,68,.06);
+  --shadow-lg:0 4px 12px rgba(15,36,68,.08),0 12px 32px rgba(15,36,68,.1);
+  --radius:14px;--radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter','Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 20px;position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text)}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#3b82f6);display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 4px 10px rgba(30,95,180,.3)}
+.logo-mark svg{width:20px;height:20px}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-text small{font-size:11px;color:var(--text-3);font-weight:500;letter-spacing:.5px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--text-2);transition:all .2s}
+.icon-btn:hover{background:var(--surface-2);color:var(--primary)}
+.main{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:24px 20px 60px}
+.hero{text-align:center;padding:20px 0 30px}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--text);letter-spacing:-.5px;margin-bottom:10px}
+.hero h1 span{color:var(--primary)}
+.hero p{color:var(--text-2);font-size:15px;max-width:560px;margin:0 auto}
+.sets-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:28px}
+.set-card{background:var(--surface);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.set-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.set-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),#3b82f6)}
+.set-badge{display:inline-flex;align-items:center;gap:6px;background:var(--primary-light);color:var(--primary);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;width:fit-content}
+.set-title{font-size:18px;font-weight:700;color:var(--text);line-height:1.3}
+.set-desc{color:var(--text-2);font-size:13.5px;flex:1}
+.set-meta{display:flex;gap:16px;font-size:12.5px;color:var(--text-3);flex-wrap:wrap}
+.set-meta span{display:flex;align-items:center;gap:5px}
+.set-actions{display:flex;gap:8px;margin-top:4px}
+.btn{padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-secondary{background:var(--surface-2);color:var(--text)}
+.btn-secondary:hover{background:#e6ebf3}
+.btn-ghost{background:transparent;color:var(--text-2)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--primary)}
+.instructions{background:var(--surface);border-radius:var(--radius);padding:22px;margin-top:28px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.instructions h3{font-size:16px;margin-bottom:12px;color:var(--text);display:flex;align-items:center;gap:8px}
+.instructions ul{list-style:none;display:grid;gap:10px}
+.instructions li{display:flex;gap:10px;font-size:13.5px;color:var(--text-2)}
+.instructions li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary);margin-top:8px;flex-shrink:0}
+.quiz-screen{display:none}
+.quiz-screen.active{display:block}
+.quiz-topbar{background:var(--surface);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-info{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.quiz-set-label{background:var(--primary-light);color:var(--primary);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.quiz-counter{font-size:14px;color:var(--text-2);font-weight:500}
+.quiz-counter strong{color:var(--text);font-weight:700}
+.timer-wrap{display:flex;align-items:center;gap:12px}
+.timer-ring{position:relative;width:54px;height:54px;flex-shrink:0}
+.timer-ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.timer-ring circle{fill:none;stroke-width:4}
+.timer-ring .bg{stroke:var(--surface-2)}
+.timer-ring .fg{stroke:var(--primary);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.timer-ring.warning .fg{stroke:var(--warning)}
+.timer-ring.danger .fg{stroke:var(--error)}
+.timer-text{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--text)}
+.timer-ring.warning .timer-text{color:var(--warning)}
+.timer-ring.danger .timer-text{color:var(--error)}
+.progress-bar{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),#3b82f6);transition:width .4s ease;width:0%}
+.question-card{background:var(--surface);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);border:1px solid var(--border);animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.question-number{font-size:12px;font-weight:600;color:var(--primary);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+.question-text{font-size:16.5px;font-weight:500;color:var(--text);line-height:1.6;margin-bottom:22px;font-family:'Plus Jakarta Sans',sans-serif}
+.options-list{display:grid;gap:10px}
+.option{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;transition:all .2s;text-align:left;width:100%;font-size:14.5px;color:var(--text);line-height:1.5}
+.option:hover:not(:disabled):not(.locked){border-color:var(--primary);background:var(--primary-light)}
+.option:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.option-letter{width:28px;height:28px;border-radius:8px;background:var(--surface-2);color:var(--text-2);display:grid;place-items:center;font-weight:700;font-size:13px;flex-shrink:0;transition:all .2s}
+.option:hover:not(:disabled):not(.locked) .option-letter{background:var(--primary);color:#fff}
+.option-text{flex:1;padding-top:3px}
+.option.correct{border-color:var(--success);background:var(--success-light);animation:popIn .3s ease}
+.option.correct .option-letter{background:var(--success);color:#fff}
+.option.incorrect{border-color:var(--error);background:var(--error-light);animation:shake .4s ease}
+.option.incorrect .option-letter{background:var(--error);color:#fff}
+.option.locked{cursor:default}
+.option.dimmed{opacity:.55}
+@keyframes popIn{0%{transform:scale(.97)}50%{transform:scale(1.01)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{margin-top:18px;padding:16px 18px;border-radius:12px;animation:fadeIn .3s ease}
+.feedback.correct{background:var(--success-light);border-left:4px solid var(--success)}
+.feedback.incorrect{background:var(--error-light);border-left:4px solid var(--error)}
+.feedback.timeout{background:var(--warning-light);border-left:4px solid var(--warning)}
+.feedback-title{font-weight:700;font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.feedback.correct .feedback-title{color:var(--success)}
+.feedback.incorrect .feedback-title{color:var(--error)}
+.feedback.timeout .feedback-title{color:var(--warning)}
+.feedback-reason{font-size:14px;color:var(--text);line-height:1.6;margin-top:8px;padding-top:10px;border-top:1px solid rgba(0,0,0,.06)}
+.feedback-reason strong{color:var(--text);font-weight:600}
+.quiz-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.btn-next{padding:13px 28px;border-radius:12px;font-weight:600;font-size:15px;background:var(--primary);color:#fff;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-next:hover:not(:disabled){background:var(--primary-dark);transform:translateY(-1px)}
+.btn-next:disabled{opacity:.4;cursor:not-allowed}
+.results-screen{display:none}
+.results-screen.active{display:block}
+.results-hero{background:linear-gradient(135deg,var(--primary),#3b82f6);color:#fff;border-radius:var(--radius);padding:32px 24px;text-align:center;box-shadow:var(--shadow-lg);margin-bottom:20px}
+.results-hero h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;margin-bottom:6px}
+.results-hero p{opacity:.9;font-size:14px}
+.score-circle{width:160px;height:160px;margin:22px auto;position:relative}
+.score-circle svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score-circle circle{fill:none;stroke-width:10}
+.score-circle .bg{stroke:rgba(255,255,255,.2)}
+.score-circle .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+.score-value{position:absolute;inset:0;display:grid;place-items:center;flex-direction:column}
+.score-value .pct{font-size:36px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif}
+.score-value .lbl{font-size:11px;opacity:.85;letter-spacing:.5px;text-transform:uppercase}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surface);border-radius:var(--radius-sm);padding:16px;box-shadow:var(--shadow);text-align:center;border:1px solid var(--border)}
+.stat-value{font-size:24px;font-weight:800;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif}
+.stat-label{font-size:12px;color:var(--text-3);margin-top:4px;letter-spacing:.3px;text-transform:uppercase}
+.stat-card.correct .stat-value{color:var(--success)}
+.stat-card.incorrect .stat-value{color:var(--error)}
+.stat-card.timeout .stat-value{color:var(--warning)}
+.results-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:24px}
+.review-section{background:var(--surface);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.review-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px}
+.review-tab{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--text-2);transition:all .2s}
+.review-tab.active{background:var(--primary);color:#fff}
+.review-tab:hover:not(.active){background:var(--surface-2)}
+.review-list{display:grid;gap:12px;max-height:600px;overflow-y:auto;padding-right:4px}
+.review-item{border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--surface-2)}
+.review-item-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.review-qnum{font-size:12px;font-weight:700;color:var(--primary)}
+.review-status{font-size:11px;font-weight:700;padding:3px 8px;border-radius:12px;text-transform:uppercase;letter-spacing:.3px}
+.review-status.correct{background:var(--success-light);color:var(--success)}
+.review-status.incorrect{background:var(--error-light);color:var(--error)}
+.review-status.timeout{background:var(--warning-light);color:var(--warning)}
+.review-question{font-size:13.5px;color:var(--text);line-height:1.5;margin-bottom:8px}
+.review-answers{font-size:12.5px;color:var(--text-2);display:grid;gap:3px}
+.review-answers .your{color:var(--error)}
+.review-answers .correct-ans{color:var(--success);font-weight:600}
+.review-reason{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--text-2);line-height:1.55}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,36,68,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;backdrop-filter:blur(4px)}
+.modal-backdrop.active{display:flex;animation:fadeIn .2s}
+.modal{background:var(--surface);border-radius:var(--radius);padding:24px;max-width:420px;width:100%;box-shadow:var(--shadow-lg)}
+.modal h3{font-size:18px;margin-bottom:10px;color:var(--text)}
+.modal p{font-size:14px;color:var(--text-2);margin-bottom:18px;line-height:1.5}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:200}
+@media (max-width:600px){
+  .main{padding:16px 14px 40px}
+  .question-card{padding:20px 18px}
+  .question-text{font-size:15.5px}
+  .option{padding:12px 14px;font-size:14px}
+  .option-letter{width:26px;height:26px;font-size:12px}
+  .quiz-topbar{padding:12px 14px}
+  .timer-ring{width:48px;height:48px}
+  .results-hero{padding:24px 18px}
+  .score-circle{width:140px;height:140px}
+  .score-value .pct{font-size:30px}
+  .hero{padding:10px 0 20px}
+  .btn-next{padding:12px 20px;width:100%}
+  .quiz-actions{flex-direction:column-reverse}
+  .quiz-actions .btn-next{width:100%}
+}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.review-list::-webkit-scrollbar{width:6px}
+.review-list::-webkit-scrollbar-track{background:transparent}
+.review-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 2 6 5 6 9c0 3 1 5 2 7 1 2 2 4 4 4s3-2 4-4c1-2 2-4 2-7 0-4-2-7-6-7z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="logo-text">Dental Diagnosis Pro<small>Oral Diagnosis MCQs</small></div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="homeBtn" title="Home" aria-label="Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="main">
+    <section id="homeScreen" class="home-screen">
+      <div class="hero">
+        <h1>Master <span>Oral Diagnosis</span> Knowledge</h1>
+        <p>300 expertly crafted MCQs across three comprehensive sets. Test yourself, track progress, and learn with detailed explanations.</p>
+      </div>
+      <div class="sets-grid" id="setsGrid"></div>
+      <div class="instructions">
+        <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>How It Works</h3>
+        <ul>
+          <li>Each set contains 100 questions. Select a set to begin your exam.</li>
+          <li>You have <strong>60 seconds</strong> per question. Answer choices are randomized each attempt.</li>
+          <li>Receive instant feedback with explanations for every question.</li>
+          <li>Review your performance at the end and retry with newly shuffled options.</li>
+          <li>Progress is saved locally in your browser for the current device.</li>
+        </ul>
+      </div>
+    </section>
+    <section id="quizScreen" class="quiz-screen">
+      <div class="quiz-topbar">
+        <div class="quiz-info">
+          <span class="quiz-set-label" id="quizSetLabel">Set 1</span>
+          <span class="quiz-counter">Question <strong id="qCurrent">1</strong> of <strong id="qTotal">100</strong></span>
+        </div>
+        <div class="timer-wrap">
+          <div class="timer-ring" id="timerRing">
+            <svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="26"/><circle class="fg" id="timerCircle" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="0"/></svg>
+            <div class="timer-text" id="timerText">60</div>
+          </div>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="question-card" id="questionCard">
+        <div class="question-number" id="qLabel">Question 1</div>
+        <div class="question-text" id="qText"></div>
+        <div class="options-list" id="optionsList"></div>
+        <div id="feedbackWrap"></div>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn-next" id="nextBtn" disabled>Next<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+    <section id="resultsScreen" class="results-screen">
+      <div class="results-hero">
+        <h2 id="resultsTitle">Quiz Complete!</h2>
+        <p id="resultsSubtitle">Here's how you performed</p>
+        <div class="score-circle">
+          <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="scoreCircle" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+          <div class="score-value"><div class="pct" id="scorePct">0%</div><div class="lbl">Score</div></div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card correct"><div class="stat-value" id="statCorrect">0</div><div class="stat-label">Correct</div></div>
+        <div class="stat-card incorrect"><div class="stat-value" id="statIncorrect">0</div><div class="stat-label">Incorrect</div></div>
+        <div class="stat-card timeout"><div class="stat-value" id="statTimeout">0</div><div class="stat-label">Timed Out</div></div>
+        <div class="stat-card"><div class="stat-value" id="statTime">0s</div><div class="stat-label">Time Spent</div></div>
+      </div>
+      <div class="results-actions">
+        <button class="btn btn-primary" id="retryBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Retry Quiz</button>
+        <button class="btn btn-secondary" id="homeFromResults"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>Home</button>
+      </div>
+      <div class="review-section">
+        <div class="review-tabs">
+          <button class="review-tab active" data-filter="all">All Questions</button>
+          <button class="review-tab" data-filter="incorrect">Incorrect</button>
+          <button class="review-tab" data-filter="timeout">Timed Out</button>
+          <button class="review-tab" data-filter="correct">Correct</button>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h3 id="modalTitle">Leave Quiz?</h3>
+    <p id="modalText">Your current progress will be lost. Are you sure you want to leave?</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+      <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+<script>
+const SETS = [
+  {id:1,title:"Chief Complaint & Pain Assessment",desc:"History taking, pain classification, onset, duration, and associated symptoms.",questions:[]},
+  {id:2,title:"Medical History & Review of Systems",desc:"Systemic diseases, medications, contraindications, and dental management.",questions:[]},
+  {id:3,title:"Dental, Family, Social History & Habits",desc:"Past dental care, hereditary conditions, personal habits, and social factors.",questions:[]}
+];
+function q(id,text,options,correctId,reason){return{id,text,options,correctId,reason}}
+
+// ===== SET 1: Q1-100 =====
+SETS[0].questions=[
+q(1,"Which of the following best defines a Chief Complaint (CC)?",[{id:"A",text:"The provisional clinical diagnosis formulated by the clinician upon visual inspection"},{id:"B",text:"A statement explaining why the patient sought consultation, recorded in their own words"},{id:"C",text:"A scientific summary detailing the chronic systemic diseases affecting the patient"},{id:"D",text:"The sequence of all prior restorative treatments received in the clinic"}],"B","A chief complaint is the patient's own statement describing the reason they sought dental consultation."),
+q(2,'A clinician initiates an interview with: "Did that upper molar start throbbing right after dinner yesterday?" This line of questioning is contraindicated because:',[{id:"A",text:"It uses dental terminology not understood by the public"},{id:"B",text:"Closed-ended queries restrict the narrative; open-ended prompts allow unrestrained reporting"},{id:"C",text:"It triggers psychological defense mechanisms and hostile confrontations"},{id:"D",text:"It violates formal medical confidentiality regulations in the clinic"}],"B","Open-ended questions allow patients to express their symptoms freely without being restricted by closed-ended prompts."),
+q(3,"A patient presents with multiple distinct dental complaints during an initial consultation. The clinician must:",[{id:"A",text:"Address the aesthetic concern first to establish rapport"},{id:"B",text:"Defer evaluation until the patient narrows them down to a single issue"},{id:"C",text:"Prioritize the definite chief complaint when formulating the treatment plan"},{id:"D",text:"Address every single complaint simultaneously during the initial visit"}],"C","When multiple complaints exist, the clinician must prioritize the definite chief complaint when beginning the treatment plan."),
+q(4,"Which of the following presentations represents an Insidious onset?",[{id:"A",text:"Acute dentoalveolar abscess presenting with dramatic submandibular edema"},{id:"B",text:"Racial physiological melanin pigmentation discovered purely by chance"},{id:"C",text:"Angioedema developing rapidly within minutes of food ingestion"},{id:"D",text:"Erythema multiforme eruptions appearing abruptly on mucosal surfaces"}],"B","Insidious onset refers to conditions discovered purely by chance, such as developmental anomalies or physiological racial pigmentation."),
+q(5,"A 48-year-old patient reports severe unilateral preauricular discomfort radiating down to the angle of the mandible, accompanied by limited jaw excursion. This points to:",[{id:"A",text:"Primary herpetic gingivostomatitis"},{id:"B",text:"Acute necrotizing ulcerative gingivitis"},{id:"C",text:"Temporomandibular joint (TMJ) disorder"},{id:"D",text:"Geographic tongue with muscular extension"}],"C","TMJ disorders classically manifest with clicking, popping, unilateral pain felt in the ear radiating to the mandibular angle, and limited function."),
+q(6,"A patient describes sharp tooth pain triggered by cold water that lingers and persists for 15 minutes after swallowing. This clinical behavior indicates:",[{id:"A",text:"Reversible pulpitis"},{id:"B",text:"Dentin hypersensitivity"},{id:"C",text:"Irreversible pulpitis"},{id:"D",text:"Racial mucosal pigmentation"}],"C","Pain persisting after stimulus removal indicates irreversible pulpitis, whereas pain stopping immediately indicates reversible pulpitis."),
+q(7,"Which symptom is defined as a clinical manifestation of salivary gland dysfunction rather than an independent disease entity?",[{id:"A",text:"Dysphagia"},{id:"B",text:"Xerostomia"},{id:"C",text:"Trismus"},{id:"D",text:"Halitosis"}],"B","Xerostomia is a clinical manifestation of underlying salivary gland dysfunction, not an independent disease entity."),
+q(8,"A patient states that thermal sensitivity has been present for four months, while an acute attack triggered by ice water lasts five minutes. This demonstrates that:",[{id:"A",text:"Overall complaint duration is identical to attack duration"},{id:"B",text:"Complaint duration ≠ Attack duration"},{id:"C",text:"Somatic pain transforms into psychogenic pain over time"},{id:"D",text:"Neuralgic triggers convert into pulpal gangrene"}],"B","Distinguishing the overall complaint duration (months) from an individual attack duration (minutes) is essential in clinical history taking."),
+q(9,"Which pain character is classically associated with fluid accumulation and pus under tension within an enclosed osseous space?",[{id:"A",text:"Lancinating and shooting"},{id:"B",text:"Dull, aching, and diffuse"},{id:"C",text:"Throbbing pain"},{id:"D",text:"Electric-shock-like with trigger zones"}],"C","Throbbing pain is characteristically linked to fluid or pus accumulation under tension in an acute dentoalveolar abscess."),
+q(10,"A patient presents with paroxysmal, shooting, electric-shock-like facial pain provoked by touching an exact spot on the lip (1/2 inch sign). This pain is classified as:",[{id:"A",text:"Psychogenic pain"},{id:"B",text:"Neurogenic pain"},{id:"C",text:"Somatic visceral pain"},{id:"D",text:"Periodontal ligament pain"}],"B","Electric-shock, lancinating pain along a nerve with trigger zones is classic neurogenic pain (e.g., trigeminal neuralgia)."),
+q(11,'In the context of clinical course, how is an "Intermittent" condition distinguished from a "Recurrent" condition?',[{id:"A",text:"Intermittent involves an entirely new lesion healing and reappearing months later"},{id:"B",text:"Intermittent means the same lesion displays symptoms that disappear and reappear frequently within a short period"},{id:"C",text:"Recurrent means the lesion stays permanently while severity fluctuates between seasons"},{id:"D",text:"Intermittent implies permanent tissue destruction crossing the midline"}],"B","Intermittent refers to the same lesion with symptoms turning on/off frequently, while recurrent involves new separate episodes with symptom-free intervals."),
+q(12,"A patient experiences intense pain in the upper posterior teeth specifically when bending or leaning downward. The clinician should suspect:",[{id:"A",text:"Acute pulpitis of the mandibular second molar"},{id:"B",text:"Maxillary sinusitis"},{id:"C",text:"Coronary artery insufficiency"},{id:"D",text:"Trigeminal neuralgia"}],"B","Pain in the upper teeth that intensifies upon leaning downward is a pathognomonic symptom of maxillary sinusitis."),
+q(13,"Burning sensation of the tongue accompanied by mucosal atrophy may stem from:",[{id:"A",text:"Ameloblastoma"},{id:"B",text:"Severe vitamin deficiency or anemia"},{id:"C",text:"Traumatic bite injury"},{id:"D",text:"Paget's disease of bone"}],"B","Systemic causes of burning tongue include anemia and nutritional/vitamin deficiencies."),
+q(14,"Which factor shaping the chief complaint relates directly to patients fabricating dental symptoms for external incentives?",[{id:"A",text:"Paranoia"},{id:"B",text:"Cancer phobia"},{id:"C",text:"Malingering"},{id:"D",text:"Hypochondria"}],"C","Malingering refers to situations where the patient intentionally fabricates or exaggerates symptoms for external incentives."),
+q(15,"The exact anatomical location refers to the \"big area,\" while the specific pinpointed site refers to:",[{id:"A",text:"The histological cell layer involved"},{id:"B",text:"The exact area within an anatomical location"},{id:"C",text:"The systemic organ causing secondary radiation"},{id:"D",text:"The lymph node drainage basin"}],"B","Location is the general anatomical structure, while site is the exact area within it (e.g., lateral border of the tongue)."),
+q(16,"A patient presents with painful oral ulcers, foul odor, bleeding gingiva, mild fever, and lymphadenopathy. This constellation suggests:",[{id:"A",text:"Lichen planus"},{id:"B",text:"Acute Necrotizing Ulcerative Gingivitis (ANUG)"},{id:"C",text:"Angioedema"},{id:"D",text:"Ameloblastoma"}],"B","Foul odor, bleeding gums, pain, mild fever, and lymphadenopathy are the characteristic associated phenomena of ANUG."),
+q(17,"If a patient's chief complaint of oral pain is completely abolished by an anti-inflammatory mouthwash (e.g., benzydamine hydrochloride), it suggests:",[{id:"A",text:"A deep pulpal origin"},{id:"B",text:"A gingival origin"},{id:"C",text:"Central nervous system pathology"},{id:"D",text:"Severe bony osteomyelitis"}],"B","Relief with topical anti-inflammatory mouthwash points toward a superficial gingival origin rather than deep dental pain."),
+q(18,"Chronic use of tranquilizers, sedatives, or streptomycin can lead to which oral sensory complaint?",[{id:"A",text:"Amelogenesis imperfecta"},{id:"B",text:"Paresthesia and numbness"},{id:"C",text:"Extensive enamel mottling"},{id:"D",text:"Spontaneous profuse gingival hemorrhage"}],"B","Prolonged use of sedatives, hypnotics, and streptomycin is an etiological cause for oral paresthesia and numbness."),
+q(19,"A condition characterized by lesions healing completely, leaving the patient symptom-free for months before a similar lesion erupts, is termed:",[{id:"A",text:"Intermittent"},{id:"B",text:"Recurrent"},{id:"C",text:"Exacerbation"},{id:"D",text:"Insidious"}],"B","Recurrent pattern indicates complete healing and symptom-free intervals between attacks."),
+q(20,"Trismus accompanying pericoronitis around an erupting lower third molar is an example of a:",[{id:"A",text:"Psychogenic sensory delusion"},{id:"B",text:"Functional disorder"},{id:"C",text:"Congenital vascular malformation"},{id:"D",text:"Systemic hormone deficiency"}],"B","Trismus caused by third molar infection is categorized as a functional masticatory disorder."),
+q(21,"Pain of somatic origin is fundamentally characterized by:",[{id:"A",text:"Pathology within the neural trunk itself without peripheral receptor input"},{id:"B",text:"Noxious stimulation of neural structures that innervate body tissues"},{id:"C",text:"Pain directly arising from psychic stress without structural basis"},{id:"D",text:"Invariable association with trigger points along the dermatome"}],"B","Somatic pain is defined as pain resulting from noxious stimulation of normal neural structures innervating body tissues."),
+q(22,"Which feature is typical of Psychogenic pain compared to Somatic and Neurogenic pain?",[{id:"A",text:"It strictly respects anatomical nerve distributions"},{id:"B",text:"It has an easily detectable acute inflammatory cause"},{id:"C",text:"Its character is often bizarre, vague, diffuse, and may cross the anatomical midline"},{id:"D",text:"It is characterized by throbbing fluid pressure relieved by cold water"}],"C","Psychogenic pain lacks an apparent local cause, has bizarre/vague features, and crosses anatomical boundaries/midline."),
+q(23,"A patient's jaw pain increases significantly during physical exertion and walking upstairs, radiating to the left mandible. This warrants immediate suspicion of:",[{id:"A",text:"Maxillary sinusitis"},{id:"B",text:"Cardiac condition / angina"},{id:"C",text:"Reversible pulpitis"},{id:"D",text:"Stylomandibular ligament sprain"}],"B","Pain on exertion referred to the left mandibular region is a classic sign of referred cardiac pain."),
+q(24,"Which of the following conditions typically presents with a short duration of \"hours to days\"?",[{id:"A",text:"Benign odontoma"},{id:"B",text:"Chronic periodontitis"},{id:"C",text:"Acute dentoalveolar abscess"},{id:"D",text:"Lichen planus"}],"C","Acute inflammatory conditions characteristically present with short durations measured in hours to days."),
+q(25,"Swelling involving hard tissues of the jaws may be caused by:",[{id:"A",text:"Facial cellulitis"},{id:"B",text:"Glandular enlargement"},{id:"C",text:"Paget's disease or ameloblastoma"},{id:"D",text:"Recurrent aphthous stomatitis"}],"C","Paget's disease and ameloblastoma are specifically designated as hard tissue swellings."),
+q(26,"In recording the onset of a chief complaint, the chronological order should be:",[{id:"A",text:"Year → Month → Day"},{id:"B",text:"Day → Month → Year"},{id:"C",text:"Month → Day → Year"},{id:"D",text:"Century → Year → Month"}],"B","Proper clinical documentation requires onset date to be documented as Day → Month → Year."),
+q(27,"What is the clinical implication of pain relief achieved with mild over-the-counter analgesics?",[{id:"A",text:"The condition is definitely malignant"},{id:"B",text:"The condition is likely not severe"},{id:"C",text:"The pain is purely psychogenic"},{id:"D",text:"The patient has trigeminal neuralgia"}],"B","Pain relief from mild analgesics suggests that the severity of the presenting condition is low or moderate."),
+q(28,"A patient complains that bad breath (halitosis) is their primary reason for seeking dental care. The most frequent cause is:",[{id:"A",text:"Psychogenic delusions"},{id:"B",text:"Extra-oral chronic renal failure"},{id:"C",text:"Oral causes, especially poor oral hygiene"},{id:"D",text:"Undiagnosed gastrointestinal polyps"}],"C","Halitosis most commonly arises from intra-oral causes, especially poor oral hygiene."),
+q(29,"Dull, aching pain associated with the supporting dental structures during chewing is commonly linked to:",[{id:"A",text:"Periodontitis"},{id:"B",text:"Acute pulpitis"},{id:"C",text:"Trigeminal neuralgia"},{id:"D",text:"Herpes zoster prodrome"}],"A","Periodontal inflammation produces dull, aching pain, whereas acute pulpitis is characterized by sharp pain."),
+q(30,"Oral candidiasis can develop as an associated phenomenon following previous medication with:",[{id:"A",text:"Benzydamine hydrochloride rinse"},{id:"B",text:"Long-term broad-spectrum antibiotics or systemic cortisone"},{id:"C",text:"Fluoridated toothpaste"},{id:"D",text:"Normal saline rinses"}],"B","Prolonged administration of broad-spectrum antibiotics or corticosteroids alters oral flora, predisposing to candidiasis."),
+q(31,"A patient presents with unilateral, multiple vesicular lesions along the maxillary nerve dermatome that do not cross the midline. This distribution pattern is typical of:",[{id:"A",text:"Erythema multiforme"},{id:"B",text:"Lichen planus"},{id:"C",text:"Herpes zoster"},{id:"D",text:"Primary herpetic gingivostomatitis"}],"C","Herpes zoster characteristically presents as unilateral multiple lesions strictly following a nerve branch without crossing the midline."),
+q(32,"Which oral condition is classically described as having symmetrical bilateral oral mucosal distribution?",[{id:"A",text:"Traumatic ulcer"},{id:"B",text:"Lichen planus"},{id:"C",text:"Paroxysmal trigeminal neuralgia"},{id:"D",text:"Dentoalveolar abscess"}],"B","Lichen planus is cited as the classic example of symmetrically distributed bilateral oral lesions."),
+q(33,"The symptom of \"bad taste\" (cacogeusia) accompanied by local inflammation is commonly caused by:",[{id:"A",text:"Systemic hypercalcemia"},{id:"B",text:"Dental caries restricted to enamel"},{id:"C",text:"Bleeding, pus discharge, or drugs such as Flagyl (metronidazole)"},{id:"D",text:"Excessive intake of dietary carbohydrates"}],"C","Pus, bleeding, periodontal disease (ANUG), and Flagyl are recognized causes of bad taste."),
+q(34,"What distinguishes Lichen Planus regarding its clinical course?",[{id:"A",text:"Complete healing followed by brand new solitary ulcers"},{id:"B",text:"Sudden catastrophic onset within seconds of eating"},{id:"C",text:"The lesion and signs remain present over time, while symptom severity alternates between remission and exacerbation"},{id:"D",text:"Progressive destruction of bone within hours"}],"C","Lichen planus exemplifies a course of remission and exacerbation where the baseline lesion persists while severity fluctuates."),
+q(35,'A vague chief complaint like "I don\'t like the appearance of my teeth" requires the dentist to:',[{id:"A",text:"Dismiss the patient as uncooperative"},{id:"B",text:"Perform immediate full-mouth extractions"},{id:"C",text:"Carefully identify the specific issue and underlying concern of the patient"},{id:"D",text:"Immediately refer to a psychiatric clinic"}],"C","For vague or general complaints, the dentist's primary task is to probe gently and identify the precise concern."),
+q(36,"Prodromal symptoms consisting of Fever + Malaise + Lymphadenopathy prior to oral vesicle eruption point to:",[{id:"A",text:"Acute dentoalveolar abscess"},{id:"B",text:"Primary herpetic gingivostomatitis"},{id:"C",text:"Reversible pulpitis"},{id:"D",text:"Geographic tongue"}],"B","Fever, malaise, and lymphadenopathy constitute the classic prodromal cluster for primary herpetic gingivostomatitis."),
+q(37,"Gingival bleeding upon slight provocation, such as gentle toothbrushing, is most frequently:",[{id:"A",text:"An early manifestation of periodontal problems"},{id:"B",text:"A sign of immediate malignant transformation"},{id:"C",text:"A normal physiological response in elderly patients"},{id:"D",text:"Indicative of trigeminal neuropathy"}],"A","Bleeding on minor provocation like brushing is an early, highly sensitive indicator of periodontal inflammation."),
+q(38,"Pain that awakens a patient during sleep may be attributed physiologically to:",[{id:"A",text:"Decreased atmospheric oxygen at night"},{id:"B",text:"Rapid eye movement (REM) neural misfiring"},{id:"C",text:"Accumulation of edema fluid in the recumbent position increasing tissue pressure on nerve endings"},{id:"D",text:"Complete lack of salivary secretion"}],"C","Recumbency increases cephalic venous and edema pressure, compressing nerve endings and awakening the patient."),
+q(39,"An adolescent patient presents seeking alignment for crowded teeth. This chief complaint falls under:",[{id:"A",text:"Systemic referred pathology"},{id:"B",text:"Functional salivary disorder"},{id:"C",text:"Esthetic problem"},{id:"D",text:"Neurogenic dysesthesia"}],"C","Malposed teeth and orthodontic concerns are classified primarily under esthetic chief complaints."),
+q(40,"Pain that increases specifically during mastication is most directly related to pathology in:",[{id:"A",text:"Enamel rods"},{id:"B",text:"The supporting structures (periodontal ligament or periapical bone)"},{id:"C",text:"The central brainstem nuclei"},{id:"D",text:"The parotid duct orifice"}],"B","Chewing exerts mechanical pressure on the tooth supporting apparatus (periodontal membrane/bone), eliciting pain if inflamed."),
+q(41,"The proper memory trick sequence for the 10 factors shaping the patient's chief complaint is:",[{id:"A",text:"Age → Attitude → Education → Language → Memory → Pain threshold → Mental status → Desire → Ability → Dentist"},{id:"B",text:"Dentist → Money → Pain → Language → Memory → Hospital → X-ray → Age → Drug → Caries"},{id:"C",text:"Onset → Duration → Site → Severity → Character → Course → Relieving → Associated → Drugs → History"},{id:"D",text:"Somatic → Neurogenic → Psychogenic → Referral → Vague → Checkup → Pain → Age → Habit → Teeth"}],"A","This represents the established mnemonic sequence detailing the 10 factors influencing how complaints are shaped."),
+q(42,"Which lesion is cited as a classic example of a Solitary intra-oral ulceration?",[{id:"A",text:"Herpes zoster"},{id:"B",text:"Primary herpetic gingivostomatitis"},{id:"C",text:"Traumatic ulcer"},{id:"D",text:"Lichen planus"}],"C","Traumatic ulcer is explicitly designated as the primary prototype of a solitary intra-oral lesion."),
+q(43,"Why should the history of the chief complaint be recorded in chronological order?",[{id:"A",text:"To comply with insurance billing codes"},{id:"B",text:"To accurately capture the natural story and progression of symptoms from onset to presentation"},{id:"C",text:"To prevent the patient from asking questions"},{id:"D",text:"Because acute conditions always happen before chronic conditions"}],"B","A chronological narrative provides the true clinical timeline of how the disease evolved over time."),
+q(44,"A patient reports that dental pain improves notably when applying cold water to the tooth. This indicates:",[{id:"A",text:"Cold water acts as a relieving factor for this specific complaint"},{id:"B",text:"The condition is definitely psychosomatic"},{id:"C",text:"The trigeminal nerve is completely severed"},{id:"D",text:"The patient has an allergy to local anesthetics"}],"A","Cold water can relieve certain advanced pulpitis/gas-expansion pains, representing a relieving factor in history taking."),
+q(45,"Paroxysmal pain along the distribution of a cranial nerve without primary tissue inflammation is termed:",[{id:"A",text:"Neuritis"},{id:"B",text:"Somatic aching"},{id:"C",text:"Neuralgia"},{id:"D",text:"Cellulitis"}],"C","Neuralgia is defined as paroxysmal sharp/shooting pain along the course of a nerve."),
+q(46,"Insidious onset is typical of which category of dental findings?",[{id:"A",text:"Acute apical abscess"},{id:"B",text:"Angioedema"},{id:"C",text:"Congenital malformations and developmental anomalies"},{id:"D",text:"Traumatic lip laceration"}],"C","Congenital and developmental conditions develop slowly and quietly, often noticed purely by chance (insidious onset)."),
+q(47,"Which oral infection is characterized by lesions restricted primarily to the posterior region of the oral cavity?",[{id:"A",text:"Herpangina"},{id:"B",text:"Primary herpetic gingivostomatitis"},{id:"C",text:"Recurrent aphthous stomatitis minor"},{id:"D",text:"Traumatic biting ulcer"}],"A","Herpangina characteristically targets the posterior oral cavity (oropharynx/soft palate), while primary herpes affects anterior areas."),
+q(48,"What is the diagnostic significance of a chief complaint exhibiting a duration of several years?",[{id:"A",text:"It points directly towards an acute fulminant infection"},{id:"B",text:"It is characteristic of chronic conditions or benign neoplasms"},{id:"C",text:"It definitively excludes any developmental conditions"},{id:"D",text:"It indicates acute reversible pulpitis"}],"B","Durations spanning years are typical for chronic indolent diseases or benign, slow-growing neoplasms."),
+q(49,"Neuritis is differentiated from neuralgia by which definition?",[{id:"A",text:"Neuritis is purely psychogenic, whereas neuralgia is caused by trauma"},{id:"B",text:"Neuritis is inflammation of a nerve trunk or peripheral nerve"},{id:"C",text:"Neuritis occurs only in children under 10 years of age"},{id:"D",text:"Neuritis involves electric shock pain with trigger zones"}],"B","Neuritis is defined specifically as an inflammatory condition of a peripheral nerve trunk."),
+q(50,"The \"1/2 inch sign\" is an exam finding specifically associated with:",[{id:"A",text:"Acute pulpitis"},{id:"B",text:"Lichen planus"},{id:"C",text:"Paroxysmal trigeminal neuralgia"},{id:"D",text:"Recurrent aphthous stomatitis"}],"C","The \"1/2 inch sign\" (precise trigger zone localization) is a unique diagnostic feature of trigeminal neuralgia."),
+q(51,"When a patient presents with multiple chief complaints, how should the dentist organize the history of the present illness?",[{id:"A",text:"Combine all complaints into a single vague paragraph"},{id:"B",text:"Ignore all secondary complaints permanently"},{id:"C",text:"Explore each complaint systematically in chronological order, prioritizing the definite chief complaint"},{id:"D",text:"Document only the complaint that matches the dentist's personal specialty"}],"C","Prioritizing the main complaint while detailing chronologically all related symptoms ensures comprehensive diagnosis."),
+q(52,"Spontaneous bleeding from the oral cavity without any mechanical trauma or provocation should immediately raise suspicion of:",[{id:"A",text:"Normal hormonal variation"},{id:"B",text:"Reversible pulpitis"},{id:"C",text:"Uncontrolled systemic blood disorders"},{id:"D",text:"Mild enamel abrasion"}],"C","Spontaneous oral hemorrhage suggests underlying systemic hematologic pathology or severe coagulopathy."),
+q(53,"If an extraction site exhibits delayed healing and post-operative bleeding, this information belongs to:",[{id:"A",text:"Character of pain"},{id:"B",text:"Bleeding chief complaint and history of previous dental complications"},{id:"C",text:"Insidious physiological pigmentation"},{id:"D",text:"Review of urinary system"}],"B","Post-extraction hemorrhage and delayed healing are essential details of bleeding history and surgical complications."),
+q(54,"A regressive course in the history of a chief complaint is best exemplified by:",[{id:"A",text:"A rapidly expanding osteosarcoma"},{id:"B",text:"A self-drained dentoalveolar abscess where swelling and pain decrease"},{id:"C",text:"Untreated chronic destructive periodontitis"},{id:"D",text:"Progressive ameloblastoma"}],"B","Regressive indicates a disease course decreasing in severity, such as an abscess that decompresses and drains spontaneously."),
+q(55,"A patient presents with generalized mucosal peeling and target-like lesions on both skin and oral mucosa. This distribution is classified as:",[{id:"A",text:"Intra-oral solitary"},{id:"B",text:"Extra-oral and intra-oral distribution"},{id:"C",text:"Anterior intra-oral restricted"},{id:"D",text:"Unilateral neurogenic distribution"}],"B","Dermatologic diseases presenting concurrently in the mouth and skin demonstrate combined intra-oral and extra-oral distribution."),
+q(56,"Which condition is listed as a potential cause of neurogenic paresthesia due to nerve compression?",[{id:"A",text:"Geographic tongue"},{id:"B",text:"Neurofibromatosis affecting the mandibular nerve"},{id:"C",text:"Dental fluorosis"},{id:"D",text:"Enamel hypoplasia"}],"B","Neurofibromatosis can cause mechanical pressure on the inferior alveolar/mandibular nerve, resulting in paresthesia."),
+q(57,'A patient states: "I have had a bump on my gum for 3 weeks, but yesterday it began throbbing violently." In the chart, the duration of the throbbing acute attack is recorded as:',[{id:"A",text:"3 weeks"},{id:"B",text:"1 day (yesterday to present)"},{id:"C",text:"Insidious"},{id:"D",text:"4 months"}],"B","The duration of the acute throbbing episode is specifically 1 day, distinct from the total presence of the bump (3 weeks)."),
+q(58,"Hyperpyrexia (high fever) documented as an associated phenomenon with oral facial swelling most likely indicates:",[{id:"A",text:"Simple aphthous ulcer"},{id:"B",text:"Acute dentoalveolar abscess / severe acute infection"},{id:"C",text:"Reversible pulpitis"},{id:"D",text:"Geographic tongue"}],"B","High fever is an associated systemic manifestation of acute, spreading dentoalveolar infections."),
+q(59,"What type of chief complaint is represented by a healthy patient attending solely for their annual dental evaluation?",[{id:"A",text:"Vague esthetic complaint"},{id:"B",text:"Regular check-up"},{id:"C",text:"Psychogenic malingering"},{id:"D",text:"Functional masticatory disorder"}],"B","Patients attending without symptoms for routine monitoring fall under \"Regular check-ups.\""),
+q(60,"Pain localized to a specific quadrant that does NOT cross the midline, describes electric shocks, and lasts seconds is:",[{id:"A",text:"Somatic pulpitis"},{id:"B",text:"Neurogenic pain"},{id:"C",text:"Psychogenic pain"},{id:"D",text:"Muscle soreness from clenching"}],"B","Paroxysmal, electric-shock pain respecting the midline is the hallmark of neurogenic pain."),
+q(61,"Exposure of root surfaces following gingival recession in anterior teeth frequently prompts patients to seek treatment for:",[{id:"A",text:"Severe dysphagia"},{id:"B",text:"Esthetic problems and thermal sensitivity"},{id:"C",text:"Masticatory trismus"},{id:"D",text:"Unilateral otalgia"}],"B","Anterior root exposure causes visible elongated teeth (esthetic complaint) and patent dentinal tubules (sensitivity)."),
+q(62,"Which factor explains why an elderly, cognitively impaired patient might not present an accurate chief complaint?",[{id:"A",text:"Educational superiority"},{id:"B",text:"Age and memory factors"},{id:"C",text:"Excessive pain threshold"},{id:"D",text:"Extreme desire for cosmetic veneers"}],"B","Extremes of age (very young or very old) and memory limitations impair the ability to describe complaints accurately."),
+q(63,"A patient with cancer phobia reporting imaginary tongue burning despite clinically healthy tissues demonstrates the influence of:",[{id:"A",text:"Insidious developmental anomaly"},{id:"B",text:"Mental status on the chief complaint"},{id:"C",text:"Bacterial resistance to Flagyl"},{id:"D",text:"Mandibular nerve laceration"}],"B","Mental status (such as hypochondria or cancer phobia) directly alters and shapes the patient's reported symptoms."),
+q(64,"When dental pain ceases within 1 to 2 seconds immediately after removing an ice stick from the tooth crown, it is clinically termed:",[{id:"A",text:"Irreversible pulpitis"},{id:"B",text:"Reversible pulpitis"},{id:"C",text:"Necrotic gangrene"},{id:"D",text:"Lancinating neuralgia"}],"B","Reversible pulpitis is defined by thermal pain that ceases immediately upon withdrawal of the provocative stimulus."),
+q(65,"Distribution restricted strictly to the anterior oral cavity is classically observed in:",[{id:"A",text:"Herpangina"},{id:"B",text:"Primary herpetic gingivostomatitis"},{id:"C",text:"Erythema multiforme"},{id:"D",text:"Trigeminal neuralgia"}],"B","Primary herpes typically affects the anterior oral mucosa (gingiva and lips), whereas herpangina targets posterior tissues."),
+q(66,"A referral letter from a general dental practitioner requesting an endodontic specialist to retrieve a separated file falls under:",[{id:"A",text:"Referred patient"},{id:"B",text:"Vague esthetic complaint"},{id:"C",text:"Regular check-up"},{id:"D",text:"Insidious racial pigmentation"}],"A","Patients sent by general practitioners to specialists for complex, advanced interventions represent \"Referred Patients.\""),
+q(67,"Which of the following is an extra-oral cause of halitosis?",[{id:"A",text:"Extensive carious lesions"},{id:"B",text:"Poor denture hygiene"},{id:"C",text:"Severe chronic sinusitis or respiratory/systemic pathology"},{id:"D",text:"Interdental food impaction"}],"C","While most halitosis is oral, respiratory and systemic disorders constitute important extra-oral etiologies."),
+q(68,"Pain originating from the dental pulp or periodontal ligament is classified under:",[{id:"A",text:"Neurogenic pain"},{id:"B",text:"Psychogenic pain"},{id:"C",text:"Somatic pain"},{id:"D",text:"Neuropathic phantom pain"}],"C","Somatic pain arises directly from noxious stimulation of receptors in normal peripheral tissues like pulp or periodontium."),
+q(69,"Why is recording the \"Date of Presentation\" critical in the chief complaint chart?",[{id:"A",text:"To determine which dental assistant is assigned to the clinic"},{id:"B",text:"To establish a legal and chronological baseline connecting onset to the day of professional assessment"},{id:"C",text:"To verify the expiration date of local anesthetic cartridges"},{id:"D",text:"To bill the patient for an emergency consultation"}],"B","The date of presentation marks the formal timeline anchor connecting disease duration to the clinical exam."),
+q(70,"How does the patient's language impact the chief complaint?",[{id:"A",text:"It alters the underlying histopathology of the lesion"},{id:"B",text:"It may lead to different verbal descriptions and interpretations of identical physical complaints"},{id:"C",text:"It prevents any somatic pain from being felt"},{id:"D",text:"It converts reversible pulpitis into irreversible necrosis"}],"B","Language diversity causes varying descriptors for identical sensations, influencing examiner interpretation."),
+q(71,"If a patient experiences clicking in both temporomandibular joints accompanied by preauricular pain, this complaint is classified under:",[{id:"A",text:"TMJ disorders"},{id:"B",text:"Psychogenic sensory delusion"},{id:"C",text:"Extra-oral halitosis"},{id:"D",text:"Insidious physiological variance"}],"A","Clicking, popping, and preauricular joint pain are direct diagnostic markers of TMJ disorders."),
+q(72,"Which term describes pain that is constant, dull, and associated with periodontitis?",[{id:"A",text:"Lancinating"},{id:"B",text:"Throbbing"},{id:"C",text:"Aching"},{id:"D",text:"Electric-shock"}],"C","Periodontal inflammation produces a characteristic dull, aching sensation rather than paroxysmal sharp bursts."),
+q(73,"What is the clinical implication if an oral complaint resolves completely following a course of systemic antibiotics?",[{id:"A",text:"The complaint was purely psychosomatic"},{id:"B",text:"The condition likely possessed an active bacterial etiology"},{id:"C",text:"The patient has an inherited coagulopathy"},{id:"D",text:"The patient has trigeminal neuralgia"}],"B","Therapeutic response to antibiotics provides presumptive clinical evidence of a bacterial infectious etiology."),
+q(74,'When the chief complaint is recorded as "The patient wants to make their teeth whiter," it represents:',[{id:"A",text:"An insidious congenital deformity"},{id:"B",text:"A general or vague aesthetic complaint"},{id:"C",text:"A severe neurogenic neuropathy"},{id:"D",text:"A functional swallowing disorder"}],"B","Requests for tooth whitening represent general/vague esthetic desires requiring specific cosmetic evaluation."),
+q(75,"Which descriptor of onset is associated with angioedema?",[{id:"A",text:"Sudden"},{id:"B",text:"Gradual"},{id:"C",text:"Insidious"},{id:"D",text:"Chronic"}],"A","Allergic reactions like angioedema exhibit rapid, sudden onset within minutes of allergen exposure."),
+q(76,"A patient reports that oral soreness began 6 months ago and has become progressively worse each month, accompanied by bone expansion. This course is:",[{id:"A",text:"Regressive"},{id:"B",text:"Progressive"},{id:"C",text:"Intermittent"},{id:"D",text:"Recurrent"}],"B","Progressive course is defined by steady, continuous worsening in symptom severity and lesion expansion."),
+q(77,"Which disease presents with bilateral, symmetrically distributed oral lesions along with dermatologic involvement?",[{id:"A",text:"Traumatic ulcer"},{id:"B",text:"Dentoalveolar abscess"},{id:"C",text:"Lichen planus"},{id:"D",text:"Herpangina"}],"C","Lichen planus characteristically exhibits bilateral symmetrical distribution with simultaneous skin lesions."),
+q(78,"A patient complains of numbness in the lower lip following a mandibular third molar surgical extraction. This paresthesia is caused by:",[{id:"A",text:"Allergy to latex gloves"},{id:"B",text:"Trauma or injury to the inferior alveolar nerve during surgery"},{id:"C",text:"High sugar diet intake"},{id:"D",text:"Psychogenic cancer phobia"}],"B","Lip paresthesia following lower jaw surgery results from mechanical injury or traction to the inferior alveolar nerve."),
+q(79,"Dysphagia reported as a chief complaint indicates a disturbance in:",[{id:"A",text:"Enamel calcification"},{id:"B",text:"Functional swallowing"},{id:"C",text:"Facial skin keratinization"},{id:"D",text:"Mandibular bone density"}],"B","Dysphagia is difficulty in swallowing, categorized as a functional oral complaint."),
+q(80,"A patient reports recurrent crops of shallow, painful mouth ulcers that heal within 10 days, followed by weeks of normalcy. This matches:",[{id:"A",text:"Recurrent aphthous ulceration (RAU)"},{id:"B",text:"Ameloblastoma"},{id:"C",text:"Paget's disease"},{id:"D",text:"Racial melanin pigmentation"}],"A","RAU is the classic recurrent oral condition with ulcer episodes separated by completely symptom-free intervals."),
+q(81,"How does the attitude of the dentist influence the chief complaint?",[{id:"A",text:"It modifies the microscopic histology of salivary glands"},{id:"B",text:"A supportive, professional prestige fosters open communication, whereas hostility suppresses accurate history"},{id:"C",text:"It changes somatic pain into neurogenic pain directly"},{id:"D",text:"It dictates the patient's genetic inheritance"}],"B","The clinician's interpersonal manner and prestige directly impact patient openness, trust, and reporting accuracy."),
+q(82,"Which of the following is considered an etiological factor for tongue burning sensation?",[{id:"A",text:"Geographic tongue"},{id:"B",text:"Fissured tongue"},{id:"C",text:"Nutritional/vitamin deficiency"},{id:"D",text:"All of the above"}],"D","Geographic tongue, fissured tongue, and vitamin deficiencies are established causes of burning tongue."),
+q(83,"Why must the dentist avoid closed-ended questions when initiating a clinical history?",[{id:"A",text:"They take too much clinical time"},{id:"B",text:"They restrict the patient's narrative and can inadvertently lead or bias the patient's description"},{id:"C",text:"They are illegal in dental jurisprudence"},{id:"D",text:"They prevent the use of dental radiographs"}],"B","Closed-ended questions limit spontaneous communication and force the patient into narrow affirmative/negative answers."),
+q(84,"Pain attributed to emotional stress where no local tissue or neural defect exists is classified as:",[{id:"A",text:"Somatic superficial pain"},{id:"B",text:"Somatic deep pain"},{id:"C",text:"Psychogenic pain"},{id:"D",text:"Paroxysmal neuralgia"}],"C","Psychogenic pain arises in the setting of psychic stress without demonstrable somatic or neural pathology."),
+q(85,"In a patient with paroxysmal trigeminal neuralgia, attacks occur multiple times in one day with pain-free intervals between them. This pattern is:",[{id:"A",text:"Insidious"},{id:"B",text:"Intermittent"},{id:"C",text:"Congenital"},{id:"D",text:"Regressive"}],"B","Rapid fluctuations of symptoms appearing and disappearing repeatedly in short intervals exemplify an intermittent pattern."),
+q(86,"Which medication category is noted to produce bad taste (cacogeusia) as a side effect?",[{id:"A",text:"Metronidazole (Flagyl)"},{id:"B",text:"Topical fluoride"},{id:"C",text:"Artificial saliva"},{id:"D",text:"Vitamin D supplements"}],"A","Flagyl (metronidazole) is specifically noted for inducing a persistent metallic/bad taste."),
+q(87,"[CASE 1] A 32-year-old female presents with a solitary, sharply defined oval ulcer on her left buccal mucosa adjacent to a fractured premolar cusp that occurred two days ago. She describes acute soreness that spikes when eating spicy food, but has no fever or lymphadenopathy. What is the classification of the distribution and nature of this lesion?",[{id:"A",text:"Solitary, intra-oral only, traumatic ulcer"},{id:"B",text:"Multiple, intra-oral and extra-oral, aphthous eruption"},{id:"C",text:"Bilateral symmetrical dermatologic distribution"},{id:"D",text:"Unilateral neurogenic dermatomal manifestation"}],"A","A solitary mucosal breakdown directly corresponding to a sharp tooth represents an intra-oral traumatic ulcer."),
+q(88,"[CASE 2] A 55-year-old male presents with sudden-onset excruciating pain over his right maxillary quadrant. He states: \"Even a light breeze on my upper lip or washing my face triggers an electric shock that stops me in my tracks for 10 seconds.\" Between episodes, he is completely comfortable. The clinician touches a spot 1 cm lateral to the oral commissure and immediately reproduces the paroxysm. This presentation points to:",[{id:"A",text:"Somatic pulpal inflammation with non-spontaneous exacerbation"},{id:"B",text:"Neurogenic paroxysmal neuralgia with a demonstrable trigger zone"},{id:"C",text:"Psychogenic somatoform pain with bizarre anatomical crossing"},{id:"D",text:"Acute bacterial pulpitis relieved by room-temperature air"}],"B","Paroxysmal, shock-like pain triggered by light cutaneous tactile stimuli (trigger zone / 1/2 inch sign) confirms neurogenic neuralgia."),
+q(89,"[CASE 3] A 24-year-old dental student presents complaining of persistent, burning oral soreness. Clinical examination reveals bilateral, interlacing white striations (Wickham's striae) and erythematous patches on the buccal mucosa. The patient states: \"These marks have been present for over a year; during exam periods they flare up painfully, but over the summer vacation the redness almost disappears while the white lines remain.\" This clinical course is:",[{id:"A",text:"Intermittent"},{id:"B",text:"Recurrent"},{id:"C",text:"Remission and exacerbation"},{id:"D",text:"Regressive"}],"C","The persistent presence of baseline lesions with symptom severity fluctuating over extended cycles exemplifies remission and exacerbation."),
+q(90,"[CASE 4] A 45-year-old male walks into an emergency dental clinic complaining of severe throbbing pain in his lower left quadrant that began 24 hours ago. The tooth feels elevated in the socket, and percussion is exquisitely painful. He reports high fever, chills, and facial swelling. If an aspirating syringe is inserted and 2 mL of purulent exudate is evacuated, how will the clinical course of his pain immediately be categorized?",[{id:"A",text:"Progressive course"},{id:"B",text:"Regressive course"},{id:"C",text:"Insidious course"},{id:"D",text:"Intermittent course"}],"B","Decompressing and evacuating an abscess produces immediate relief, transitioning the condition into a regressive course."),
+q(91,"[CASE 5] A 29-year-old male arrives complaining of acute, profound limitation in opening his mouth (maximal interincisal opening of 14 mm). Intraoral examination reveals an impacted lower right third molar with an erythematous, edematous operculum oozing purulent exudate. The patient has had no previous joint issues. The trismus present in this patient is classified as:",[{id:"A",text:"An insidious congenital deformity"},{id:"B",text:"A functional disorder secondary to pericoronal infection"},{id:"C",text:"A neurogenic paroxysmal neuralgia"},{id:"D",text:"An esthetic malocclusion manifestation"}],"B","Limited jaw excursion (trismus) resulting from adjacent third molar pericoronitis is a classic functional disorder."),
+q(92,"[CASE 6] A 60-year-old executive presents with an ill-defined, dull ache across the left side of his lower jaw that occurs consistently after climbing two flights of office stairs or walking briskly in cold weather. The pain subsides within four minutes of sitting down. Clinical examination, pulp vitality testing, and periapical radiographs of all mandibular teeth are completely unremarkable. The dentist should:",[{id:"A",text:"Initiate immediate pulpectomy on the most sensitive molar"},{id:"B",text:"Prescribe systemic antibiotics for insidious osteomyelitis"},{id:"C",text:"Refer immediately for emergency cardiovascular evaluation"},{id:"D",text:"Fabricate an occlusal night guard for nocturnal clenching"}],"C","Exertional pain radiating specifically to the left mandible that resolves with rest is classic referred cardiac angina."),
+q(93,'[CASE 7] A 38-year-old female presents stating: "My gums bleed every time I spit out my toothpaste, and it\'s been getting worse over the last two months." She denies spontaneous bleeding or skin petechiae. Full-mouth periodontal probing reveals generalized 4–5 mm pockets, abundant marginal plaque, and bleeding on gentle probing. How does this finding align with the historical criteria of the chief complaint?',[{id:"A",text:"Spontaneous hemorrhage indicating acute myeloid leukemia"},{id:"B",text:"Bleeding on slight provocation as an early manifestation of periodontal disease"},{id:"C",text:"Insidious physiologic developmental anomaly"},{id:"D",text:"Psychogenic sensory bleeding delusion"}],"B","Bleeding provoked by minor mechanical disturbance like brushing is a classic early sign of inflammatory periodontal breakdown."),
+q(94,"[CASE 8] A 7-year-old child is brought by his mother due to acute oral distress. The mother states the child developed a sudden high fever (39.5°C), lethargy, and cervical lymphadenopathy two days ago. Today, widespread tiny, painful vesicles and ulcerations erupted over his anterior gingiva, lips, and tongue. The child refuses to drink due to the pain. This scenario illustrates:",[{id:"A",text:"Recurrent aphthous stomatitis minor with insidious onset"},{id:"B",text:"Primary herpetic gingivostomatitis with sudden onset and systemic prodrome"},{id:"C",text:"Herpangina with posterior restricted distribution"},{id:"D",text:"Chronic somatic periodontitis with regressive course"}],"B","Sudden high fever, malaise, and lymphadenopathy preceding anterior oral vesicles in a child define primary herpetic gingivostomatitis."),
+q(95,'[CASE 9] A 42-year-old female presents with constant, agonizing pain that moves across the left maxilla, crosses the midline to the right mandible, and occasionally travels to the back of the neck. She describes it as an "acid-burning and freezing" sensation. Extensive radiographic, neural, and clinical testing reveals zero tissue pathology. She has consulted six dentists and insists her symptoms worsen during marital conflicts. This pain is classified as:',[{id:"A",text:"Somatic pulpitis"},{id:"B",text:"Neurogenic neuritis"},{id:"C",text:"Psychogenic pain"},{id:"D",text:"Paroxysmal neuralgia"}],"C","Bizarre, non-anatomical pain crossing the midline without physical findings and correlating with emotional stress is psychogenic."),
+q(96,'[CASE 10] A 52-year-old male with a history of recurrent submandibular swelling presents stating: "Every time I sit down to eat a meal and smell food, my right jaw under my tongue blows up like a balloon and aches; then an hour after eating, it slowly shrinks back to normal." Sialography demonstrates a sialolith in Wharton\'s duct. The clinical course of this symptom complex is:',[{id:"A",text:"Recurrent"},{id:"B",text:"Intermittent"},{id:"C",text:"Progressive"},{id:"D",text:"Insidious"}],"B","Repeated, short-interval episodes of mealtime swelling that disappear and reappear within the same lesion represent an intermittent course."),
+q(97,"[CASE 11] A 26-year-old male presents with excruciating pain on his right upper molar. He states: \"Drinking hot coffee makes it throb unbearably, but holding cold ice water directly against the tooth gives me complete relief for about a minute until it warms up.\" This response indicates:",[{id:"A",text:"Cold water acts as a relieving factor, indicative of advanced pulpal inflammation"},{id:"B",text:"The condition is an insidious congenital malformation"},{id:"C",text:"Cold water is a precipitating factor for trigeminal neuralgia"},{id:"D",text:"The tooth has developed physiological racial pigmentation"}],"A","Cold water providing transient relief for pain worsened by heat is a classic historical relieving factor in advanced pulpitis."),
+q(98,'[CASE 12] A 50-year-old female patient presents complaining that the lower front teeth look "too long" and that her smile looks aged. Clinical examination reveals 3 mm of labial gingival recession on teeth #24 and #25 with sensitive, exposed root surfaces, but zero dental caries and healthy gingival margins. This chief complaint is categorized under:',[{id:"A",text:"Functional masticatory disorder"},{id:"B",text:"Esthetic problem (and thermal sensitivity)"},{id:"C",text:"Referred neurogenic neuralgia"},{id:"D",text:"Insidious systemic neoplasm"}],"B","Root exposure causing elongated teeth primarily drives aesthetic dissatisfaction, frequently accompanied by sensitivity."),
+q(99,"The source text summarizes the definition of Chief Complaint with which memory trick?",[{id:"A",text:"CC = Clean Teeth + Good Smile + Fresh Breath"},{id:"B",text:"CC = Patient's Words + Why They Came + Prioritize the Main Problem"},{id:"C",text:"CC = X-rays + Antibiotics + Rapid Extraction"},{id:"D",text:"CC = Systemic Health + Family History + Referral"}],"B","The established mnemonic formula for the chief complaint emphasizes the patient's own words, the reason for the visit, and prioritizing the main issue."),
+q(100,"[CASE 13] A 68-year-old male undergoing multi-drug chemotherapy for lymphoma presents complaining of a burning tongue. He notes that two weeks ago he was treated with broad-spectrum amoxicillin-clavulanate for a chest infection. Clinical inspection shows diffuse red atrophic areas on the dorsum of the tongue and white curd-like plaques on the buccal mucosa that wipe off leaving a bleeding base. How should the clinician connect these findings during history taking?",[{id:"A",text:"Previous antibiotic and cytotoxic medications directly predisposed to oral candidiasis"},{id:"B",text:"The patient developed sudden-onset amelogenesis imperfecta"},{id:"C",text:"The condition represents an insidious congenital developmental anomaly"},{id:"D",text:"Chemotherapy directly induces paroxysmal trigeminal neuralgia"}],"A","Long-term or broad-spectrum antibiotics and immunosuppressive drugs disrupt normal flora, directly triggering candidiasis.")
+];
+
+// ===== SET 2: Q101-200 =====
+SETS[1].questions=[
+q(101,"Which category in the Medical Complexity Status (MCS) represents a patient with uncontrolled or unstable medical conditions?",[{id:"A",text:"MCS 0"},{id:"B",text:"MCS 1"},{id:"C",text:"MCS 2"},{id:"D",text:"MCS 3"}],"C","MCS 2 is formally defined as patients presenting with uncontrolled or unstable medical conditions."),
+q(102,"Under the MCS scoring system, Subcategory C denotes:",[{id:"A",text:"No anticipated complications during treatment"},{id:"B",text:"Minor complications that can be managed chairside"},{id:"C",text:"Major complications anticipated, requiring a medical provider and possibly a hospital setting"},{id:"D",text:"Patient refusal of medical evaluation"}],"C","Subcategory C indicates major anticipated complications necessitating physician coordination or hospital admission."),
+q(103,"In patients with Leukemia, dental management is severely complicated by impaired defense mechanisms resulting directly from:",[{id:"A",text:"Overproduction of functional mature erythrocytes"},{id:"B",text:"Increase in immature, functionless white blood cells"},{id:"C",text:"Complete absence of serum platelets"},{id:"D",text:"Sudden adrenal hypofunction"}],"B","Leukemia involves proliferation of non-functional immature WBCs, severely impairing immune defenses and predisposing to infection."),
+q(104,"Which systemic condition warrants doubling the patient's maintenance cortisone dose prior to stressful surgical dental procedures?",[{id:"A",text:"Thyrotoxicosis"},{id:"B",text:"Addison's disease"},{id:"C",text:"Congestive heart failure"},{id:"D",text:"Hemophilia A"}],"B","Adrenal atrophy in Addison's disease prevents physiological cortisol surge during stress, requiring exogenous steroid dose doubling."),
+q(105,"For an incompletely treated thyrotoxic patient, why is local anesthesia containing adrenaline strictly contraindicated?",[{id:"A",text:"Adrenaline accelerates liver cirrhosis"},{id:"B",text:"It can precipitate a life-threatening thyroid crisis characterized by hypertension and tachycardia/arrhythmia"},{id:"C",text:"Adrenaline triggers immediate renal cortical necrosis"},{id:"D",text:"It completely neutralizes circulating thyroid hormones"}],"B","Exogenous adrenaline in thyrotoxic patients can precipitate a fatal thyroid storm with massive cardiovascular stimulation."),
+q(106,"A patient with Congestive Heart Failure (CHF) may present with cyanosis of the oral mucous membranes due to:",[{id:"A",text:"Excessive red blood cell destruction in the dental pulp"},{id:"B",text:"Decreased cardiac output resulting in reduced oxygen delivery to peripheral tissues"},{id:"C",text:"Accumulation of cortisone within salivary glands"},{id:"D",text:"High levels of circulating Factor VIII"}],"B","CHF lowers cardiac output, leading to tissue hypoxia and peripheral cyanosis visible in oral mucosa and lips."),
+q(107,"Hemophilia is inherited as a:",[{id:"A",text:"Sex-linked recessive trait transmitted by females to males"},{id:"B",text:"Autosomal dominant trait affecting both sexes equally"},{id:"C",text:"Sex-linked dominant trait transmitted exclusively by males"},{id:"D",text:"Non-genetic acquired allergic condition"}],"A","Classical hemophilia is an X-linked recessive disorder carried by females and clinically manifested in males."),
+q(108,"Prior to performing dental surgery on a patient with Hemophilia, the circulating level of the deficient factor must be raised to at least:",[{id:"A",text:"10% of normal"},{id:"B",text:"25% of normal"},{id:"C",text:"50% of normal"},{id:"D",text:"100% of normal"}],"C","Factor VIII levels must be elevated to at least 50% of normal prior to invasive surgical intervention."),
+q(109,"Which pain reliever is strictly contraindicated in hemophiliac patients?",[{id:"A",text:"Paracetamol"},{id:"B",text:"Aspirin and NSAIDs"},{id:"C",text:"Factor VIII concentrates"},{id:"D",text:"Papillary infiltration anesthesia"}],"B","Aspirin and NSAIDs inhibit platelet aggregation and damage gastrointestinal mucosa, exacerbating severe bleeding tendencies."),
+q(110,"In a patient with Coronary Artery Disease (CAD), elective dental procedures should be limited to simplified, emergency care for how long following a myocardial attack?",[{id:"A",text:"2 weeks"},{id:"B",text:"1 month"},{id:"C",text:"6 months"},{id:"D",text:"5 years"}],"C","A 6-month deferral allows myocardial healing and establishment of collateral coronary circulation."),
+q(111,"What is the target international normalized ratio (INR) for a CAD patient on anticoagulants prior to routine dental surgical intervention?",[{id:"A",text:"Maximum of 1.5"},{id:"B",text:"Exactly 3.5 to 4.5"},{id:"C",text:"INR must be exactly 0"},{id:"D",text:"Minimum of 5.0"}],"A","The established clinical threshold specifies adjusting anticoagulant dosage so that INR does not exceed 1.5 before surgery."),
+q(112,"Which antibiotic prophylaxis regimen for infective endocarditis is standard for an adult patient without penicillin allergy?",[{id:"A",text:"Clindamycin 600 mg IV 10 minutes prior"},{id:"B",text:"Amoxycillin: 3 gm orally, 1 hour before the dental procedure"},{id:"C",text:"Ciprofloxacin 500 mg orally 24 hours prior"},{id:"D",text:"Metronidazole 1 gm orally after surgery"}],"B","The traditional standard adult regimen specifies 3 gm Amoxycillin orally 1 hour prior to the procedure."),
+q(113,"For an adult patient allergic to penicillin requiring endocarditis prophylaxis, which regimen is indicated?",[{id:"A",text:"Erythromycin: 1.5 gm orally 1–2 hours before, then 0.5 gm 5 hours later"},{id:"B",text:"Tetracycline 1 gm stat"},{id:"C",text:"Aspirin 650 mg immediately"},{id:"D",text:"Hydrocortisone 100 mg IV"}],"A","Penicillin-allergic adult patients receive Erythromycin 1.5 gm 1–2 hours pre-procedure followed by 0.5 gm 5 hours later."),
+q(114,"Why are patients with prosthetic cardiac valves exceptionally vulnerable to infective endocarditis?",[{id:"A",text:"Valves secrete bacterial toxins into saliva"},{id:"B",text:"Non-absorbable sutures holding the valve remain susceptible to bacterial colonization during transient bacteremias"},{id:"C",text:"Prosthetic valves destroy circulating white blood cells"},{id:"D",text:"The valve prevents local anesthetics from metabolizing"}],"B","The prosthetic valve attachment ring and non-absorbable sutures are niduses for bacterial adherence during bacteremia."),
+q(115,"Which of the following drugs taken by a patient indicates they suffer from Hypertension?",[{id:"A",text:"Dilantin"},{id:"B",text:"Nitroglycerine"},{id:"C",text:"Nifedipine"},{id:"D",text:"Streptomycin"}],"C","Nifedipine is a calcium channel blocker used specifically as an antihypertensive medication."),
+q(116,"A patient taking Dilantin (phenytoin) is being treated for which medical disorder?",[{id:"A",text:"Congestive heart failure"},{id:"B",text:"Epilepsy"},{id:"C",text:"Myocardial infarction"},{id:"D",text:"Thyrotoxicosis"}],"B","Dilantin is an anticonvulsant indicated for the prevention and control of epileptic seizures."),
+q(117,"What is a well-recognized oral side effect of both Dilantin and calcium channel blockers like Nifedipine?",[{id:"A",text:"Generalized enamel hypoplasia"},{id:"B",text:"Gingival enlargement"},{id:"C",text:"Rapid alveolar bone sclerosis"},{id:"D",text:"Spontaneous dental ankylosis"}],"B","Both phenytoin and calcium channel blockers are notable for causing drug-induced gingival enlargement."),
+q(118,"Which drugs are explicitly noted as nephrotoxic or renally excreted and should be avoided in renal disease?",[{id:"A",text:"Paracetamol and lidocaine"},{id:"B",text:"Tetracycline and phenacetin"},{id:"C",text:"Amoxicillin and chlorhexidine"},{id:"D",text:"Benzydamine and metronidazole"}],"B","Tetracycline and phenacetin have direct nephrotoxic potential and accumulate dangerously in renal impairment."),
+q(119,"Patients with uncontrolled Diabetes Mellitus experience delayed wound healing and severe infections primarily because of:",[{id:"A",text:"Defective red blood cell oxygen carrying capacity"},{id:"B",text:"Impaired neutrophil phagocytic function"},{id:"C",text:"Hyperplasia of the adrenal medulla"},{id:"D",text:"Excess production of Factor VIII"}],"B","Hyperglycemia impairs neutrophil functions, including chemotaxis and phagocytosis, hindering infection control and healing."),
+q(120,"A patient presents with generalized bone osteoporosis, loss of lamina dura around teeth, and drifting teeth. This points to:",[{id:"A",text:"Hypothyroidism"},{id:"B",text:"Hyperparathyroidism"},{id:"C",text:"Addison's disease"},{id:"D",text:"Hemophilia B"}],"B","Hyperparathyroidism causes excessive osteoclastic bone resorption, classically manifesting as loss of lamina dura and drifting teeth."),
+q(121,"During which trimester of pregnancy is elective dental treatment considered safest?",[{id:"A",text:"First trimester"},{id:"B",text:"Middle (second) trimester"},{id:"C",text:"Late third trimester"},{id:"D",text:"Immediately during delivery"}],"B","The middle (second) trimester is the safest period for routine dental intervention as organogenesis is complete and supine hypotension is minimal."),
+q(122,"Which symptom should the clinician inquire about when reviewing the Pulmonary System?",[{id:"A",text:"Intermittent claudication"},{id:"B",text:"Persistent cough and wheezing"},{id:"C",text:"Jaundice and yellow sclera"},{id:"D",text:"Epistaxis and petechiae"}],"B","Persistent cough and wheezing are cardinal diagnostic symptoms in the pulmonary review of systems."),
+q(123,"In the Review of Systems, asking about \"Orthopnea\" relates to which organ system?",[{id:"A",text:"Hematopoietic system"},{id:"B",text:"Urinary system"},{id:"C",text:"Cardiovascular system"},{id:"D",text:"Central nervous system"}],"C","Orthopnea (dyspnea while lying flat) is a key symptom of congestive heart failure under the cardiovascular system."),
+q(124,"A patient reporting polydipsia, polyuria, and polyphagia is describing classic symptoms associated with which system?",[{id:"A",text:"Gastrointestinal system"},{id:"B",text:"Endocrine system (Diabetes)"},{id:"C",text:"Hematopoietic system"},{id:"D",text:"Neurological system"}],"B","The classic triad of polydipsia, polyuria, and polyphagia represents the hallmark of uncontrolled diabetes mellitus."),
+q(125,"Which condition is categorized under Systemic Diseases with Oral Manifestations affecting the blood?",[{id:"A",text:"Pemphigus"},{id:"B",text:"Agranulocytosis"},{id:"C",text:"Lichen planus"},{id:"D",text:"Hyperparathyroidism"}],"B","Agranulocytosis is a severe hematologic disorder that manifests directly with necrotic oral ulcerations."),
+q(126,"A patient taking Nitroglycerine most likely has a history of:",[{id:"A",text:"Bronchial asthma"},{id:"B",text:"Ischemic heart disease / Myocardial infarction / Angina"},{id:"C",text:"Major depressive disorder"},{id:"D",text:"Chronic renal failure"}],"B","Nitroglycerine is a potent vasodilator used for the relief of angina pectoris and ischemic cardiac conditions."),
+q(127,"Which clinical manifestation is a recognized oral feature of chronic severe Liver Disease?",[{id:"A",text:"Loss of dental lamina dura"},{id:"B",text:"Risk of prolonged bleeding and impaired drug metabolism"},{id:"C",text:"Generalized enamel hypocalcification"},{id:"D",text:"Paroxysmal neuralgic shooting pain"}],"B","The liver synthesizes clotting factors and metabolizes most dental drugs; liver failure causes bleeding and drug toxicity."),
+q(128,"What dental management protocol applies to a patient with acute, unstable Congestive Heart Failure?",[{id:"A",text:"Perform routine periodontal osseous surgery immediately"},{id:"B",text:"Emergency dental treatment is limited to analgesics for pain relief and antibiotics for infection"},{id:"C",text:"Administer high doses of epinephrine chairside"},{id:"D",text:"Schedule long evening appointments"}],"B","Acute decompensated CHF restricts dental intervention strictly to emergency conservative pain and infection control."),
+q(129,"In patients taking antihypertensive medications, sudden standing from the dental chair may trigger:",[{id:"A",text:"Thyroid crisis"},{id:"B",text:"Orthostatic (postural) hypotension"},{id:"C",text:"Adrenal storm"},{id:"D",text:"Spontaneous dental fracture"}],"B","Antihypertensives blunt sympathetic vasoconstrictive reflexes, causing postural blood pooling and dizziness upon standing."),
+q(130,"Why must NSAIDs be avoided in a patient with a confirmed active Peptic Ulcer?",[{id:"A",text:"They cross-react with local anesthetic vasoconstrictors"},{id:"B",text:"They inhibit protective mucosal prostaglandins, exacerbating gastric ulceration and bleeding"},{id:"C",text:"They cause immediate calcification of salivary glands"},{id:"D",text:"They induce irreversible bone osteopetrosis"}],"B","NSAIDs inhibit COX-1-mediated gastric cytoprotective prostaglandins, precipitating peptic hemorrhage or perforation."),
+q(131,"A patient taking Parkinsonian medications may complain of which oral manifestations?",[{id:"A",text:"Profuse salivation and cold intolerance"},{id:"B",text:"Xerostomia and burning sensation"},{id:"C",text:"Blue pigmentation of the palate"},{id:"D",text:"Loss of tooth lamina dura"}],"B","Anti-Parkinsonian pharmacotherapy commonly induces anticholinergic dry mouth and secondary burning mouth sensations."),
+q(132,"Cytotoxic chemotherapy drugs are noted to cause which of the following complications in the oral cavity?",[{id:"A",text:"Severe gingival enlargement"},{id:"B",text:"Enamel erosion"},{id:"C",text:"Oral ulcerations, bleeding, and increased infection susceptibility"},{id:"D",text:"Facial bone hyperostosis"}],"C","Chemotherapeutic agents suppress mucosal cell turnover and bone marrow, inducing painful mucositis, ulcers, and bleeding."),
+q(133,"Which systemic condition is categorized as a Skin Disease with Oral Manifestations?",[{id:"A",text:"Systemic lupus erythematosus (SLE)"},{id:"B",text:"Rickets"},{id:"C",text:"Addison's disease"},{id:"D",text:"Leukemia"}],"A","SLE is classified alongside lichen planus, pemphigus, and pemphigoid under dermatologic diseases with oral signs."),
+q(134,"Which category of the Medical Complexity Status (MCS) describes patients with medical conditions associated with acute exacerbation, resulting in high risk of mortality?",[{id:"A",text:"MCS 0"},{id:"B",text:"MCS 1"},{id:"C",text:"MCS 2"},{id:"D",text:"MCS 3"}],"D","MCS 3 is defined as unstable disease with acute exacerbations carrying a high mortality risk."),
+q(135,"The Review of Systems (ROS) question inquiring about \"petechiae and epistaxis\" assesses which physiological system?",[{id:"A",text:"Pulmonary system"},{id:"B",text:"Gastrointestinal system"},{id:"C",text:"Hematopoietic system"},{id:"D",text:"Urinary system"}],"C","Petechiae (capillary hemorrhages) and epistaxis (nosebleeds) are primary signs of platelet and coagulation disorders."),
+q(136,"Diuretics are taken by patients primarily to manage:",[{id:"A",text:"Peptic ulcer disease"},{id:"B",text:"Hypertension and/or congestive heart failure"},{id:"C",text:"Severe depression"},{id:"D",text:"Hypoparathyroidism"}],"B","Diuretics promote natriuresis and volume reduction to control blood pressure and relieve cardiac congestion."),
+q(137,"Which clinical manifestation is a hallmark of untreated Thyrotoxicosis?",[{id:"A",text:"Weight gain, cold intolerance, and bradycardia"},{id:"B",text:"Exophthalmos, tremors, palpitations, and heat intolerance"},{id:"C",text:"Loss of lamina dura and bone fragility"},{id:"D",text:"Excessive somnolence and hypohidrosis"}],"B","Elevated T3/T4 hypermetabolism classically manifests with exophthalmos, fine tremors, tachycardia, and heat intolerance."),
+q(138,"In a patient with Addison's disease, an adrenal crisis is clinically signaled by:",[{id:"A",text:"Severe hypertension and profuse salivation"},{id:"B",text:"Hypotension, bradycardia, nausea, vomiting, and dehydration"},{id:"C",text:"Polyuria, polydipsia, and weight gain"},{id:"D",text:"Hypercalcemia and loss of lamina dura"}],"B","Acute cortisol collapse in adrenal crisis produces vascular collapse (hypotension), bradycardia, gastrointestinal upset, and dehydration."),
+q(139,"In taking medical history, the dentist screens for blood-borne infectious diseases primarily to:",[{id:"A",text:"Comply with local tax laws"},{id:"B",text:"Protect the dentist and clinical team, and prevent cross-transmission to other patients"},{id:"C",text:"Eliminate the need for sterilizing dental handpieces"},{id:"D",text:"Determine if the patient needs local anesthesia"}],"B","Rigorous infection control protects the healthcare team and prevents nosocomial spread among dental patients."),
+q(140,"Which factor is missing or deficient in a patient diagnosed with Hemophilia A?",[{id:"A",text:"Factor IX"},{id:"B",text:"Factor VIII"},{id:"C",text:"Factor X"},{id:"D",text:"Fibrinogen"}],"B","Hemophilia A is caused by congenital Factor VIII deficiency, whereas Hemophilia B is Factor IX deficiency."),
+q(141,"Why must dental foci of infection be completely eradicated before a patient undergoes prosthetic heart valve surgery?",[{id:"A",text:"The valve material degrades if saliva is swallowed"},{id:"B",text:"Transient bacteremias from oral manipulation can colonize the surgical site and induce prosthetic valve endocarditis"},{id:"C",text:"Dental plaque neutralizes postoperative heparin therapy"},{id:"D",text:"Tooth extraction is prohibited for the rest of the patient's life"}],"B","Pre-surgical dental clearance eliminates potential bacteremic sources that could seed the freshly implanted valve."),
+q(142,"A patient with end-stage renal failure undergoing hemodialysis requires what critical management regarding dental treatment timing?",[{id:"A",text:"Schedule treatment immediately before dialysis"},{id:"B",text:"Schedule treatment on the day following dialysis when heparin has cleared and metabolic status is optimal"},{id:"C",text:"Treat exclusively on weekends"},{id:"D",text:"Avoid all treatment unless done under general anesthesia"}],"B","Treating the day after dialysis ensures systemic heparinization has dissipated and fluid/electrolyte balance is stabilized."),
+q(143,"Which endocrine disease is associated with systemic osteoporosis and increased risk of pathological bone fractures?",[{id:"A",text:"Hypothyroidism"},{id:"B",text:"Hyperparathyroidism"},{id:"C",text:"Addison's disease"},{id:"D",text:"Diabetes insipidus"}],"B","Excess parathyroid hormone depletes bone mineral density, elevating the risk of osteopenia and pathological fractures."),
+q(144,"In Coronary Artery Disease patients, dental appointments should ideally be scheduled:",[{id:"A",text:"Late in the evening after heavy meals"},{id:"B",text:"During morning hours, keeping visits short and stress-free"},{id:"C",text:"In the afternoon, lasting at least 2 consecutive hours"},{id:"D",text:"During emergency night hours only"}],"B","Short morning visits minimize endogenous catecholamine surges and physiological fatigue in cardiac patients."),
+q(145,"What is the fundamental pathogenesis of Coronary Artery Disease (CAD)?",[{id:"A",text:"Primary inflammation of the inferior alveolar nerve"},{id:"B",text:"Imbalance between myocardial oxygen supply and myocardial demands due to coronary narrowing"},{id:"C",text:"Congenital absence of clotting Factor IX"},{id:"D",text:"Autoimmune destruction of adrenal cortical tissue"}],"B","CAD involves atherosclerotic narrowing of coronary vessels, reducing myocardial perfusion relative to oxygen demand."),
+q(146,"A patient presents with oral mucosal candidiasis, generalized weakness, and bronze skin pigmentation. The clinician should consider:",[{id:"A",text:"Hypothyroidism"},{id:"B",text:"Hypoadrenalism (Addison's disease)"},{id:"C",text:"Severe thyrotoxicosis"},{id:"D",text:"Hemophilia"}],"B","Hypoadrenalism features cutaneous and mucosal hyperpigmentation accompanied by fatigue and secondary infections."),
+q(147,"When evaluating a pregnant patient, what is the guideline regarding dental radiographs?",[{id:"A",text:"Routine full-mouth radiographs should be taken at every visit"},{id:"B",text:"Radiographs should generally be avoided unless critically necessary"},{id:"C",text:"Radiographs are only permitted during the first trimester"},{id:"D",text:"Radiographs should replace clinical examination"}],"B","Unnecessary ionizing radiation should be avoided during pregnancy to protect fetal development."),
+q(148,"Reviewing the Gastrointestinal System includes questioning the patient regarding:",[{id:"A",text:"Dizziness, fainting, and paresthesias"},{id:"B",text:"Difficulty swallowing (dysphagia), heartburn, vomiting, and jaundice"},{id:"C",text:"Hematuria, kidney stones, and anuria"},{id:"D",text:"Polyuria, polydipsia, and cold intolerance"}],"B","Dysphagia, heartburn, altered bowel habits, vomiting, and jaundice are primary symptoms of gastrointestinal/hepatic disease."),
+q(149,"Why should a patient with Addison's disease double their steroid dose prior to dental surgery?",[{id:"A",text:"To lower blood pressure to undetectable levels"},{id:"B",text:"To compensate for the inability of atrophic adrenals to mount a normal physiological stress response"},{id:"C",text:"To stimulate instant dental lamina dura remineralization"},{id:"D",text:"To prevent allergic reactions to dental acrylic"}],"B","Exogenous steroid augmentation prevents acute, life-threatening adrenal shock under surgical stress."),
+q(150,"A patient presenting with petechial spots on the palate, severe anemia, and extensive oral ulcerations should be evaluated urgently for:",[{id:"A",text:"Ameloblastoma"},{id:"B",text:"Leukemia or severe blood dyscrasia"},{id:"C",text:"Geographic tongue"},{id:"D",text:"Primary syphilis"}],"B","Palatal petechiae, spontaneous mucosal ulceration, and anemia are key oral signs of acute leukemia."),
+q(151,"Which classification system category represents a patient with controlled, stable systemic disease?",[{id:"A",text:"MCS 0"},{id:"B",text:"MCS 1"},{id:"C",text:"MCS 2"},{id:"D",text:"MCS 3"}],"B","MCS 1 covers patients with medically controlled and stable chronic diseases without acute decompensation."),
+q(152,"Which factor explains why an uncontrolled diabetic is particularly prone to post-extraction alveolar osteitis (dry socket)?",[{id:"A",text:"Overproduction of functional clotting factors"},{id:"B",text:"Microvascular disease and impaired neutrophil defense leading to compromised healing and infection"},{id:"C",text:"Complete absence of oral commensal flora"},{id:"D",text:"Accelerated collagen deposition in the socket"}],"B","Poor perfusion and impaired phagocytosis in diabetics undermine initial clot organization and socket repair."),
+q(153,"A patient with Cerebral Thrombosis routinely takes which type of medication that impacts dental surgery?",[{id:"A",text:"Thyroid hormone replacement"},{id:"B",text:"Anticoagulants / antiplatelet therapy"},{id:"C",text:"Calcium channel stimulators"},{id:"D",text:"Corticosteroid doublers"}],"B","Cerebrovascular thrombosis patients are treated with antithrombotic agents that elevate post-operative bleeding risks."),
+q(154,"What is the main dental precaution for a patient with established Essential Hypertension?",[{id:"A",text:"Never use any dental restorations"},{id:"B",text:"Minimize physical pain and emotional stress to prevent catastrophic blood pressure spikes"},{id:"C",text:"Avoid all local anesthetics under all circumstances"},{id:"D",text:"Ensure the patient does not drink water prior to treatment"}],"B","Stress and pain provoke endogenous adrenaline secretion, precipitating hypertensive crises or stroke."),
+q(155,"Which systemic nutritional deficiency is recognized as producing severe oral and osseous manifestations?",[{id:"A",text:"Rickets (Vitamin D deficiency)"},{id:"B",text:"Excess Vitamin C ingestion"},{id:"C",text:"Sodium chloride toxicity"},{id:"D",text:"Iron excess"}],"A","Rickets is a systemic nutritional disorder causing defective bone and dental mineralization."),
+q(156,"In the Review of Systems, \"Tremor, numbness, and tingling\" are explored under the:",[{id:"A",text:"Hematopoietic system"},{id:"B",text:"Nervous system"},{id:"C",text:"Cardiovascular system"},{id:"D",text:"Pulmonary system"}],"B","Tremors, paresthesias, and sensory changes are hallmark signs investigated in neurological screening."),
+q(157,"A patient with Hemophilia requires tooth extraction. Which local hemostatic measures should the dentist prepare?",[{id:"A",text:"Suturing, firm mechanical pressure, and Gelfoam"},{id:"B",text:"Immediate bone scraping without wound closure"},{id:"C",text:"Intramuscular aspirin injections"},{id:"D",text:"Application of pure alcohol into the extraction socket"}],"A","Local hemostatic agents like Gelfoam, meticulous suturing, and pressure are mandatory in coagulopathies."),
+q(158,"Which type of local anesthesia delivery is considered safer in a hemophiliac patient to avoid deep tissue hematomas?",[{id:"A",text:"Deep inferior alveolar nerve block"},{id:"B",text:"Intrapulpal, papillary, or topical anesthesia"},{id:"C",text:"Rapid intramuscular injection"},{id:"D",text:"Deep pterygoid venous plexus infiltration"}],"B","Intrapulpal, papillary, or topical routes avoid puncturing deep vascular bundles and prevent dissecting hematomas."),
+q(159,"What should the clinician do when a patient reports a medical condition classified as MCS Subcategory A?",[{id:"A",text:"Transfer the patient immediately to an intensive care unit"},{id:"B",text:"Proceed with standard dental treatment, as no complications are anticipated"},{id:"C",text:"Refuse any treatment until three physicians sign releases"},{id:"D",text:"Prescribe systemic cortisone for two months"}],"B","Subcategory A denotes cases with no anticipated complications during routine dental procedures."),
+q(160,"How does chronic severe renal failure impact the selection of dental analgesics?",[{id:"A",text:"Analgesics should only be given intravenously"},{id:"B",text:"Renally excreted and nephrotoxic analgesics (e.g., phenacetin) must be avoided to prevent nephron damage"},{id:"C",text:"Patients require quadruple doses of all NSAIDs"},{id:"D",text:"Renal disease makes all patients completely immune to pain"}],"B","Failing kidneys cannot clear nephrotoxic metabolites, leading to drug accumulation and rapid renal deterioration."),
+q(161,"A patient taking tranquilizers presents for restorative care. Which consideration applies regarding these drugs?",[{id:"A",text:"They completely eliminate caries risk"},{id:"B",text:"They may interact with antibiotics and other medications prescribed by the dentist"},{id:"C",text:"They accelerate the eruption of wisdom teeth"},{id:"D",text:"They replace the need for local anesthesia"}],"B","Tranquilizers exhibit significant pharmacological interactions with central nervous system and dental drugs."),
+q(162,"Reviewing the Urinary System requires asking about:",[{id:"A",text:"Dysphagia and jaundice"},{id:"B",text:"Polyuria, anuria, hematuria, and kidney stones"},{id:"C",text:"Epistaxis and petechiae"},{id:"D",text:"Orthopnea and cyanosis"}],"B","Altered urinary volume (polyuria/anuria), blood in urine (hematuria), and calculi define renal-urinary screening."),
+q(163,"Which dermatologic disease with oral involvement is characterized by autoimmune blistering of mucous membranes?",[{id:"A",text:"Pemphigus / Pemphigoid"},{id:"B",text:"Amelogenesis imperfecta"},{id:"C",text:"Rickets"},{id:"D",text:"Geographic tongue"}],"A","Pemphigus and pemphigoid are autoimmune blistering mucocutaneous diseases affecting oral mucosa and skin."),
+q(164,"What is the dental significance of identifying that a patient is on anticoagulant therapy following a stroke?",[{id:"A",text:"The patient will experience immediate enamel hypocalcification"},{id:"B",text:"The patient is at high risk for prolonged, uncontrolled intra- and post-operative bleeding"},{id:"C",text:"Local anesthetics cannot be absorbed"},{id:"D",text:"Radiographs cannot penetrate the patient's tissues"}],"B","Antithrombotic therapy impairs the normal clotting cascade, creating severe hemorrhagic risks during surgery."),
+q(165,"A patient with thyrotoxicosis who is fully and properly medically controlled (euthyroid) requires:",[{id:"A",text:"Total avoidance of all dental procedures"},{id:"B",text:"Standard dental management without special precautions"},{id:"C",text:"Immediate factor replacement therapy"},{id:"D",text:"High doses of phenacetin"}],"B","Medically treated, euthyroid thyrotoxic patients require no special operative precautions."),
+q(166,"Which oral finding is an early clinical clue that an undiagnosed patient may suffer from severe diabetes mellitus?",[{id:"A",text:"Rapid development of multiple periodontal abscesses and exuberant granulation tissue"},{id:"B",text:"Sclerosis of the dental pulp chambers"},{id:"C",text:"Immediate loss of mandibular bone marrow"},{id:"D",text:"Paroxysmal electric shocks along the mental nerve"}],"A","Uncontrolled hyperglycemia impairs immunity, leading to aggressive periodontal breakdown and recurrent abscesses."),
+q(167,"Why is a thorough medical history essential for the \"Protection of the dentist\"?",[{id:"A",text:"It eliminates the need for informed consent"},{id:"B",text:"It protects against infectious cross-contamination and shields against medicolegal malpractice claims"},{id:"C",text:"It allows the dentist to bill higher fees without justification"},{id:"D",text:"It exempts the dental clinic from health inspections"}],"B","Comprehensive documentation ensures biosafety against contagious diseases and provides robust medicolegal defense."),
+q(168,"In taking a Review of Systems, a finding of \"constant fatigue and persistent recurrent infections\" points to:",[{id:"A",text:"Enamel fluorosis"},{id:"B",text:"Hematopoietic dysfunction or severe immune impairment"},{id:"C",text:"Temporomandibular ankylosis"},{id:"D",text:"Excessive intake of dietary fiber"}],"B","Chronic fatigue coupled with frequent infections reflects systemic immune or hematologic insufficiency."),
+q(169,"What dental consideration applies to systemic steroids taken long-term for autoimmune conditions?",[{id:"A",text:"The dose requires careful evaluation and adjustment/supplementation prior to major surgery"},{id:"B",text:"Steroids should be doubled for every routine prophylaxis visit"},{id:"C",text:"Steroids prevent any risk of oral candidiasis"},{id:"D",text:"Local anesthesia is completely ineffective in steroid users"}],"A","Chronic steroid use causes adrenal suppression, requiring steroid adjustment to prevent surgical collapse."),
+q(170,"Which organ system is assessed by asking about \"Yellow eyes or skin (jaundice)\"?",[{id:"A",text:"Gastrointestinal / Hepatobiliary system"},{id:"B",text:"Pulmonary system"},{id:"C",text:"Endocrine system"},{id:"D",text:"Central nervous system"}],"A","Jaundice results from bilirubin retention, signaling hepatic dysfunction or biliary tract obstruction."),
+q(171,"Why are short morning appointments recommended for hypertensive patients?",[{id:"A",text:"Blood pressure is always zero in the morning"},{id:"B",text:"The patient is well-rested, minimizing stress and endogenous adrenaline release"},{id:"C",text:"Dental equipment operates better in the morning"},{id:"D",text:"Hypertensive medications only work in the evening"}],"B","Morning appointments capitalize on lower physical fatigue and stress, minimizing blood pressure elevation."),
+q(172,"A patient with Congestive Heart Failure experiences dyspnea when reclined flat in the dental chair. The dentist should:",[{id:"A",text:"Force the patient to lie completely flat"},{id:"B",text:"Treat the patient in a semi-reclined or upright chair position"},{id:"C",text:"Administer general anesthesia immediately"},{id:"D",text:"Double the patient's anticoagulant dose on the spot"}],"B","Upright or semi-Fowler positioning decreases cephalic venous return, alleviating pulmonary congestion and dyspnea."),
+q(173,"What is the consequence of decreased cardiac output in Congestive Heart Failure?",[{id:"A",text:"Massive bone osteopetrosis"},{id:"B",text:"Decreased oxygen-carrying capacity and tissue perfusion"},{id:"C",text:"Hyperplasia of the dental lamina dura"},{id:"D",text:"Decreased risk of bleeding during surgery"}],"B","Diminished forward pump volume lowers systemic perfusion, resulting in poor tissue oxygenation."),
+q(174,"Which of the following conditions is an indication for antibiotic prophylaxis against infective endocarditis?",[{id:"A",text:"Mild dental fluorosis"},{id:"B",text:"Rheumatic heart disease or prosthetic heart valves"},{id:"C",text:"Recurrent aphthous stomatitis"},{id:"D",text:"Enamel hypoplasia"}],"B","Rheumatic heart disease and artificial valves represent high-risk substrates for bacteremic endocardial seeding."),
+q(175,"Why must the dentist ask about \"allergic reactions\" as an indispensable component of the medical history?",[{id:"A",text:"To find out what foods the patient likes"},{id:"B",text:"To avoid administering fatal cross-reacting drugs such as penicillin or local anesthetics"},{id:"C",text:"To determine which dental shade guide to use"},{id:"D",text:"Because allergies cause pulp stones"}],"B","Unrecognized drug hypersensitivities can result in fatal anaphylaxis upon chairside administration."),
+q(176,"Which systemic condition is caused by atrophy or hypofunction of the adrenal cortex?",[{id:"A",text:"Thyrotoxicosis"},{id:"B",text:"Addison's disease"},{id:"C",text:"Diabetes mellitus"},{id:"D",text:"Peutz-Jeghers syndrome"}],"B","Addison's disease is primary adrenocortical hypofunction, resulting in deficient endogenous cortisol."),
+q(177,"A medical history reveals that a patient takes both an antihypertensive drug and Dilantin. The dentist should be prepared for:",[{id:"A",text:"Severe generalized gingival enlargement"},{id:"B",text:"Spontaneous loss of all permanent teeth"},{id:"C",text:"Amelogenesis imperfecta"},{id:"D",text:"Bilateral parotid aplasia"}],"A","Both phenytoin and calcium channel blockers synergistically increase the severity of drug-induced gingival enlargement."),
+q(178,"If a patient experiences an epileptic seizure in the dental chair, the primary initial action is:",[{id:"A",text:"Force a wooden wedge between their teeth"},{id:"B",text:"Clear the area of sharp instruments, protect the patient from trauma, and maintain a clear airway"},{id:"C",text:"Administer 3 gm of Amoxycillin orally"},{id:"D",text:"Recline the chair fully into Trendelenburg position"}],"B","Protecting the seizing patient from mechanical injury while safeguarding the airway is the paramount emergency priority."),
+q(179,"A patient's medical chart lists \"Hemophilia B.\" Which specific clotting factor is deficient?",[{id:"A",text:"Factor VIII"},{id:"B",text:"Factor IX"},{id:"C",text:"Factor VII"},{id:"D",text:"Factor XII"}],"B","Hemophilia B (Christmas disease) is caused by a congenital deficiency of coagulation Factor IX."),
+q(180,"Why is routine elective dental treatment avoided in the first trimester of pregnancy?",[{id:"A",text:"The mother cannot swallow water"},{id:"B",text:"Organogenesis occurs in the first trimester, making the fetus highly susceptible to teratogens and physiological stress"},{id:"C",text:"Dental materials do not bond to enamel during this time"},{id:"D",text:"Pregnant patients cannot sit upright"}],"B","Organogenesis occurs in weeks 1–12; deferring elective intervention prevents teratogenic and miscarriage risks."),
+q(181,"In the Review of Systems, \"Chest pain, shortness of breath on exertion, and ankle swelling\" strongly suggest:",[{id:"A",text:"Endocrine disease"},{id:"B",text:"Cardiovascular decompensation"},{id:"C",text:"Central nervous system tumor"},{id:"D",text:"Urinary tract infection"}],"B","Dyspnea, angina, and peripheral edema are classic manifestations of congestive heart failure and cardiac disease."),
+q(182,"Which sign in a patient with thyrotoxicosis indicates excessive sympathetic and adrenergic activity?",[{id:"A",text:"Severe bradycardia"},{id:"B",text:"Tachycardia, tremors, and excessive sweating"},{id:"C",text:"Cold, dry skin"},{id:"D",text:"Deep sleep and somnolence"}],"B","Excess thyroid hormone amplifies catecholamine sensitivity, producing tachycardia, hyperhidrosis, and fine tremors."),
+q(183,"If a patient is taking anticoagulants following a heart valve replacement, what chairside complication must the dentist anticipate?",[{id:"A",text:"Massive sudden allergic anaphylaxis"},{id:"B",text:"Persistent and prolonged post-operative hemorrhage"},{id:"C",text:"Immediate failure of composite restorations"},{id:"D",text:"Complete resistance to dental anesthesia"}],"B","Therapeutic anticoagulation impairs the normal clotting cascade, increasing hemorrhagic complications."),
+q(184,"What is the purpose of screening for \"trouble sleeping, weakness, fever, or unexplained weight loss\" in the General Health review?",[{id:"A",text:"To diagnose dental pulp stones"},{id:"B",text:"To detect underlying systemic, infectious, or neoplastic disorders"},{id:"C",text:"To determine tooth shade matching"},{id:"D",text:"To select which impression material to use"}],"B","Constitutional symptoms (fever, weight loss, asthenia) are vital red flags for occult systemic malignancy or chronic infection."),
+q(185,"A patient with hyperparathyroidism undergoes extractions. What bone-related complication should the dentist be cautious of?",[{id:"A",text:"Hyperostosis of the angle of the mandible"},{id:"B",text:"Increased bone fragility and susceptibility to pathological fracture"},{id:"C",text:"Complete absence of bleeding"},{id:"D",text:"Immediate bone overgrowth"}],"B","Demineralization and subperiosteal bone resorption in hyperparathyroidism weaken the jaw, predisposing to fracture."),
+q(186,"Which drug taken for cardiac disease is administered sublingually to rapidly abort an acute anginal episode?",[{id:"A",text:"Nifedipine"},{id:"B",text:"Nitroglycerine"},{id:"C",text:"Dilantin"},{id:"D",text:"Amoxycillin"}],"B","Sublingual nitroglycerine provides rapid venous dilation, reducing myocardial preload and reversing anginal ischemia."),
+q(187,"What is the fundamental danger of performing surgery on a patient with undiagnosed Severe Thrombocytopenia?",[{id:"A",text:"Sudden acute thyrotoxic crisis"},{id:"B",text:"Uncontrolled, potentially fatal spontaneous and surgical hemorrhage"},{id:"C",text:"Rapid calcification of the dental pulp"},{id:"D",text:"Complete failure of dental needles to penetrate mucosa"}],"B","Platelets form the primary hemostatic plug; severe deficiency results in catastrophic, unhindered surgical bleeding."),
+q(188,"In taking a medical history, discovering that a patient has an undiagnosed illness through a series of system-by-system questions is the goal of:",[{id:"A",text:"Chief complaint chart"},{id:"B",text:"Review of Systems (ROS)"},{id:"C",text:"Episodic dental care"},{id:"D",text:"Personal habits assessment"}],"B","ROS is defined specifically as an organized organ-by-organ inquiry to uncover undiagnosed systemic pathology."),
+q(189,"[CASE 14] A 22-year-old male with severe hemophilia A presents requiring surgical extraction of an impacted mandibular third molar. The hematologist infuses Factor VIII concentrate, raising his serum level to 60%. When administering local anesthesia chairside, which approach is critical?",[{id:"A",text:"Administer a standard deep inferior alveolar nerve block with 1:50,000 epinephrine"},{id:"B",text:"Avoid deep nerve blocks; utilize infiltration, intrapulpal, or papillary techniques to prevent deep hematoma"},{id:"C",text:"Give an intramuscular gluteal injection of NSAIDs for preemptive analgesia"},{id:"D",text:"Rely exclusively on general anesthesia without local hemostatic agents like Gelfoam"}],"B","Deep block injections risk piercing vessels and causing life-threatening dissecting airway hematomas; local techniques are safer."),
+q(190,"[CASE 15] A 45-year-old female with long-standing Addison's disease managed on 20 mg of oral hydrocortisone daily presents for full-mouth periodontal flap surgery. Thirty minutes into the stressful procedure, she becomes dizzy, pale, nauseated, profoundly hypotensive (75/40 mmHg), and bradycardic. The clinician should diagnose and manage:",[{id:"A",text:"Vasovagal syncope managed by putting her head between her legs"},{id:"B",text:"Adrenal crisis managed by emergency IV hydrocortisone, fluid resuscitation, and EMS activation"},{id:"C",text:"Toxic local anesthetic overdose managed with IV intralipid infusion"},{id:"D",text:"Diabetic ketoacidosis managed with subcutaneous insulin"}],"B","Severe hypotension, bradycardia, and nausea in a steroid-dependent surgical patient represent an acute life-threatening adrenal crisis."),
+q(191,"[CASE 16] A 34-year-old female presents with rapid weight loss, heat intolerance, warm moist skin, hand tremors, and prominent exophthalmos. She has a painful pulpitis on tooth #19. She admits she was diagnosed with Graves' hyperthyroidism two months ago but stopped taking her methimazole because it upset her stomach. When providing local anesthesia, the dentist must:",[{id:"A",text:"Double the concentration of epinephrine to counteract systemic hypotension"},{id:"B",text:"Use local anesthesia without epinephrine, because adrenaline can trigger a fatal thyroid crisis"},{id:"C",text:"Administer general anesthesia immediately in an outpatient clinic"},{id:"D",text:"Prescribe systemic phenacetin and defer all treatment"}],"B","In an incompletely treated thyrotoxic patient, exogenous epinephrine can precipitate a thyroid storm with dangerous arrhythmias."),
+q(192,"[CASE 17] A 66-year-old male who suffered an extensive myocardial infarction 4 months ago presents with acute pericoronitis. He is taking warfarin, aspirin, and metoprolol. His INR checked this morning is 1.4. The dentist needs to plan his management. Which protocol is correct?",[{id:"A",text:"Perform an immediate elective surgical impaction osteotomy under local anesthesia"},{id:"B",text:"Limit treatment strictly to emergency conservative care (analgesics/antibiotics) until 6 months post-infarction have elapsed"},{id:"C",text:"Discontinue his warfarin immediately for 7 days without consulting his cardiologist"},{id:"D",text:"Prescribe high-dose NSAIDs to manage the pericoronal pain"}],"B","Within 6 months of a myocardial infarction, elective surgery is deferred and care is confined to conservative emergency management."),
+q(193,"[CASE 18] A 58-year-old male with a mechanical prosthetic aortic valve and chronic atrial fibrillation managed on warfarin (INR 2.4) presents requiring a subgingival scaling and multiple extractions. He has a confirmed severe anaphylactic allergy to amoxicillin. How must this patient be prepared before the surgical procedure?",[{id:"A",text:"Administer prophylactic erythromycin orally, adjust warfarin to reach INR ≤ 1.5, and prepare local hemostatics"},{id:"B",text:"Administer 3 gm oral amoxicillin 1 hour prior and proceed without factor modification"},{id:"C",text:"Perform the extractions without antibiotic coverage since the valve is mechanical and not biologic"},{id:"D",text:"Stop all anticoagulants completely until the INR reaches 0.5"}],"A","High-risk prosthetic valves require endocarditis prophylaxis (erythromycin in penicillin allergy) and surgical INR adjustment to ≤ 1.5."),
+q(194,"[CASE 19] A 52-year-old male with end-stage renal disease receives hemodialysis three times weekly (Monday, Wednesday, Friday). He presents with a broken lower premolar requiring extraction. His medical history shows he takes multiple medications and receives systemic heparin during each dialysis run. What is the ideal day to schedule his extraction, and which analgesic is contraindicated?",[{id:"A",text:"Schedule on Monday morning before dialysis; prescribe phenacetin"},{id:"B",text:"Schedule on Tuesday (day following dialysis); avoid phenacetin and tetracyclines"},{id:"C",text:"Schedule immediately after dialysis on Friday afternoon; prescribe high-dose aspirin"},{id:"D",text:"Schedule on Sunday; prescribe intravenous tetracycline"}],"B","The day after hemodialysis allows heparin clearance and metabolic stability; phenacetin and tetracyclines are nephrotoxic and avoided."),
+q(195,"[CASE 20] A 62-year-old female presents with severe pain in her mandibular anterior ridge. She has a history of breast cancer with osseous metastases managed with intravenous zoledronic acid for 3 years, and she takes 10 mg prednisone daily for rheumatoid arthritis. An exposed, necrotic, non-healing area of alveolar bone with purulent drainage is visible in the lower premolar region. This presentation reflects:",[{id:"A",text:"Lichen planus with secondary candidiasis"},{id:"B",text:"Medication-related osteonecrosis of the jaw aggravated by systemic corticosteroid therapy"},{id:"C",text:"Simple traumatic ulcer secondary to denture friction"},{id:"D",text:"Primary herpetic gingivostomatitis with insidious bone formation"}],"B","Chronic intravenous bisphosphonate therapy combined with systemic steroids carries a high risk of osteonecrosis of the jaw."),
+q(196,"[CASE 21] A 50-year-old male presents with generalized, massive fibrous enlargement of his maxilla and mandible, expanding the interdental papillae and covering the incisal thirds of his anterior teeth. His medical chart reveals a history of grand mal seizures and essential hypertension. Which pair of medications is the direct pharmacological cause of this condition?",[{id:"A",text:"Amoxicillin and Erythromycin"},{id:"B",text:"Dilantin (phenytoin) and Nifedipine"},{id:"C",text:"Nitroglycerine and Hydrocortisone"},{id:"D",text:"Warfarin and Metronidazole"}],"B","Phenytoin (Dilantin) and calcium channel blockers (Nifedipine) are both known to induce profound gingival overgrowth."),
+q(197,"[CASE 22] A 70-year-old male with severe congestive heart failure and bilateral pitting ankle edema presents with a painful lower molar. When the dental assistant lowers the chair into a full supine position, the patient abruptly sits bolt upright, gasping for breath, coughing, and exhibiting dusky blue cyanosis on his lips. How should this scenario be interpreted and corrected?",[{id:"A",text:"The patient is experiencing orthostatic hypotension; raise his legs immediately"},{id:"B",text:"The patient has orthopnea due to acute pulmonary venous congestion; place the chair upright/semi-reclined"},{id:"C",text:"The patient has an acute allergic reaction to latex; administer intramuscular epinephrine"},{id:"D",text:"The patient is having an epileptic absence seizure; place a bite block"}],"B","Reclining an advanced CHF patient triggers pulmonary venous pooling and acute orthopnea, requiring an upright posture."),
+q(198,"[CASE 23] A 47-year-old female presents with multiple extensive, persistent, ragged mucosal ulcers with gray necrotic pseudomembranes on her soft palate and tonsillar pillars. She complains of extreme fatigue and sore throat. Her routine CBC shows a total WBC count of 1,100/mm³ with absolute neutrophil count of zero. This patient's oral manifestations are caused by:",[{id:"A",text:"Severe iron deficiency anemia"},{id:"B",text:"Agranulocytosis"},{id:"C",text:"Systemic lupus erythematosus"},{id:"D",text:"Primary hyperparathyroidism"}],"B","A profound depletion of granulocytes (agranulocytosis) strips mucosal defense, causing severe necrotizing pharyngeal and oral ulcerations."),
+q(199,"[CASE 24] A 30-year-old female at 8 weeks of gestation presents with acute pain from an irreversible pulpitis on tooth #3. She asks for a full aesthetic workup, tooth whitening, multiple composite replacements, and full-mouth dental radiographs. What should the clinician's management plan be?",[{id:"A",text:"Complete all requested aesthetic work and full-mouth radiographs immediately"},{id:"B",text:"Provide emergency endodontic pulpectomy now; defer elective aesthetic work and routine radiographs until after delivery"},{id:"C",text:"Defer all emergency pain relief until the third trimester"},{id:"D",text:"Prescribe high-dose tetracycline and send the patient home"}],"B","During the first trimester, emergency pain therapy is performed, while elective work and non-essential radiographs are deferred."),
+q(200,"The ultimate objective of obtaining a comprehensive medical history in dentistry is to:",[{id:"A",text:"Replace the need for radiographic analysis"},{id:"B",text:"Screen for systemic disease, prevent emergencies, predict treatment response, and deliver safe dental care"},{id:"C",text:"Ensure the patient agrees to cosmetic smile design"},{id:"D",text:"Provide data exclusively for government research archives"}],"B","Medical history provides the biological and safety foundation required to treat patients without inducing harm.")
+];
+
+// ===== SET 3: Q201-300 =====
+SETS[2].questions=[
+q(201,"Past Dental History is formally defined as the record of:",[{id:"A",text:"The patient's genetic profile across three generations"},{id:"B",text:"Previous and present dental treatments, lesions, appliances, prophylaxis, and reactions"},{id:"C",text:"The financial billing receipts of all former dental visits"},{id:"D",text:"The daily nutritional intake of carbohydrates"}],"B","Past dental history encompasses previous/present care, restorations, appliances, and untoward physiological reactions."),
+q(202,"A patient who visits the dentist only when experiencing unbearable pain without attending regular check-ups exhibits:",[{id:"A",text:"Routine dental care"},{id:"B",text:"Symptomatic dental care"},{id:"C",text:"Episodic dental care"},{id:"D",text:"Familial dental care"}],"B","Symptomatic dental care is defined as consulting a dentist purely for emergency pain relief without ongoing maintenance."),
+q(203,"Irregular dental visits scheduled on a sporadic, haphazard basis are categorized as:",[{id:"A",text:"Routine dental care"},{id:"B",text:"Episodic dental care"},{id:"C",text:"Symptomatic dental care"},{id:"D",text:"Continuous preventive care"}],"B","Episodic care refers to an irregular appointment pattern where visits occur intermittently without structured follow-up."),
+q(204,"Why should a dentist thoroughly inquire about a patient's previous experiences with Local Anesthesia?",[{id:"A",text:"To find out which pharmaceutical brand name the patient prefers"},{id:"B",text:"To screen for previous adverse reactions such as syncope, toxic reactions, or true allergies"},{id:"C",text:"To determine if the patient has amelogenesis imperfecta"},{id:"D",text:"To avoid having to record past dental restorations"}],"B","Prior anesthetic history identifies risks of fainting, systemic toxicity, or allergies, guiding safe anesthetic choice."),
+q(205,"Teeth that have undergone successful endodontic root canal therapy are generally fragile and brittle because:",[{id:"A",text:"They absorb water from the saliva continuously"},{id:"B",text:"Loss of coronal tooth structure and pulpal moisture makes them fragile and liable to fracture, requiring crown coverage"},{id:"C",text:"They contain malignant bone cells"},{id:"D",text:"Gutta-percha actively dissolves dentin over time"}],"B","Endodontically treated teeth lose internal moisture and substantial dentin bulk, necessitating full coronal cuspal coverage."),
+q(206,"In recording history regarding removable partial or complete dentures, the clinician must document:",[{id:"A",text:"The patient's blood pressure at the time of denture delivery"},{id:"B",text:"The length of time worn, modifications (relining/rebasing), fit, and any soreness or burning sensation"},{id:"C",text:"The dental technician's personal home address"},{id:"D",text:"The number of natural teeth present in the patient's siblings"}],"B","Appliance longevity, maintenance, modifications, and mucosal tolerance are crucial components of prosthetic history."),
+q(207,"Familial diseases are distinguished from classical hereditary diseases in that familial diseases:",[{id:"A",text:"Follow strict Mendelian recessive inheritance patterns exclusively"},{id:"B",text:"Run in certain families but do not follow the exact rules of classical gene transmission"},{id:"C",text:"Are caused entirely by intra-oral dental caries"},{id:"D",text:"Are transmitted only from fathers to daughters"}],"B","Familial diseases aggregate within family lines through complex multi-factorial traits without Mendelian inheritance."),
+q(208,"Which systemic hereditary condition is characterized by abnormal direct artery-to-vein connections (AVMs), telangiectasias on mucosa, and severe recurrent epistaxis?",[{id:"A",text:"Peutz-Jeghers syndrome"},{id:"B",text:"Papillon-Lefèvre syndrome"},{id:"C",text:"Hereditary Hemorrhagic Telangiectasia (Rendu-Osler-Weber syndrome)"},{id:"D",text:"Amelogenesis imperfecta"}],"C","HHT (Rendu-Osler-Weber) is an autosomal dominant vascular disorder manifesting with epistaxis, AVMs, and mucocutaneous telangiectasias."),
+q(209,"A young patient presents with multiple brown melanotic macules around the lips, nose, and oral mucosa, alongside gastrointestinal polyps in the small intestine. This is:",[{id:"A",text:"Papillon-Lefèvre syndrome"},{id:"B",text:"Peutz-Jeghers syndrome"},{id:"C",text:"Addison's disease"},{id:"D",text:"Lichen planus"}],"B","Peutz-Jeghers syndrome features distinctive circumoral/mucocutaneous melanin pigmentation combined with small intestinal hamartomas."),
+q(210,"Which condition is inherited as a rare autosomal recessive disorder characterized by palmoplantar hyperkeratosis and severe early-onset periodontitis with premature tooth loss?",[{id:"A",text:"Peutz-Jeghers syndrome"},{id:"B",text:"Papillon-Lefèvre syndrome"},{id:"C",text:"Rendu-Osler-Weber syndrome"},{id:"D",text:"Hemophilia A"}],"B","Papillon-Lefèvre syndrome uniquely pairs hyperkeratosis of the palms and soles with precocious, aggressive periodontal destruction."),
+q(211,"Which oral condition is listed as an inherited Oral Hereditary Disease?",[{id:"A",text:"Traumatic ulcer"},{id:"B",text:"Dentinogenesis imperfecta"},{id:"C",text:"Acute necrotizing gingivitis"},{id:"D",text:"Frictional keratosis"}],"B","Dentinogenesis imperfecta is a well-established genetic disorder of dentin formation."),
+q(212,"What oral sign can appear in the oral cavity during the prodromal phase of Measles, representing an infectious disease relevant to family history?",[{id:"A",text:"Target skin lesions"},{id:"B",text:"Koplik's spots"},{id:"C",text:"Palmoplantar keratosis"},{id:"D",text:"Circumoral melanotic macules"}],"B","Koplik's spots on the buccal mucosa are pathognomonic early diagnostic signs of measles infection."),
+q(213,"Why is an outdoor occupation or hobby with prolonged sun exposure clinically relevant in Social History?",[{id:"A",text:"It increases the incidence of dental caries on root surfaces"},{id:"B",text:"Ultraviolet damage from sunlight is directly related to skin and lip cancer"},{id:"C",text:"It prevents temporomandibular joint clicking"},{id:"D",text:"It converts reversible pulpitis into amelogenesis imperfecta"}],"B","Chronic solar UV radiation is a potent carcinogen directly linked to actinic damage and carcinoma of the lower lip."),
+q(214,"A history of Intravenous (IV) Drug Abuse strongly elevates the patient's risk profile for:",[{id:"A",text:"Papillon-Lefèvre syndrome"},{id:"B",text:"Viral Hepatitis (HBV/HCV) and HIV infection"},{id:"C",text:"Dentinogenesis imperfecta"},{id:"D",text:"Hereditary hemorrhagic telangiectasia"}],"B","Sharing contaminated needles exposes IV drug users to blood-borne viral pathogens including Hepatitis B, C, and HIV."),
+q(215,"Bruxism is clinically defined as:",[{id:"A",text:"Normal mastication of tough, fibrous food items"},{id:"B",text:"The non-purposeful grinding of teeth in directions different from normal chewing, usually occurring at night"},{id:"C",text:"Static non-purposeful clenching of teeth in the normal chewing intercuspal position"},{id:"D",text:"Chronic intentional thumb sucking during waking hours"}],"B","Bruxism involves eccentric, dynamic tooth grinding excursions outside physiological chewing patterns, typically nocturnal."),
+q(216,"How is \"Clenching\" differentiated from \"Bruxism\"?",[{id:"A",text:"Clenching involves dynamic excursive grinding movements across arches"},{id:"B",text:"Clenching is the non-purposeful closing of teeth firmly in the chewing position, occurring day or night without grinding"},{id:"C",text:"Clenching affects only the deciduous dentition"},{id:"D",text:"Bruxism occurs exclusively during sports activities"}],"B","Clenching is static, vertical clamping in centric relation/occlusion, while bruxism involves dynamic lateral/protrusive grinding."),
+q(217,"Chronic mouth breathing in an adolescent patient can directly lead to:",[{id:"A",text:"Excessive salivation and mucosal pooling"},{id:"B",text:"Xerostomia with deleterious effects on gingiva and teeth"},{id:"C",text:"Loss of the lamina dura around anterior incisors"},{id:"D",text:"Congenital absence of permanent premolars"}],"B","Constant airflow desiccates the oral mucosa, causing localized gingivitis and stripping teeth of protective saliva."),
+q(218,"Thumb sucking that persists past early childhood commonly causes which malocclusion?",[{id:"A",text:"Bilateral posterior crossbite with reverse overjet"},{id:"B",text:"Protrusion of maxillary anterior teeth and an anterior open bite"},{id:"C",text:"Complete mandibular prognathism"},{id:"D",text:"Hereditary dentin dysplasia"}],"B","Mechanical pressure from the thumb proclines upper incisors and impedes vertical eruption, producing an anterior open bite."),
+q(219,"Tongue thrusting habit during swallowing typically produces:",[{id:"A",text:"Severe attrition of the molar cusps"},{id:"B",text:"Flaring of the anterior teeth and an anterior open bite"},{id:"C",text:"Premature loss of primary molars"},{id:"D",text:"Melanotic pigmentation of the tongue"}],"B","Forward lingual posturing during deglutition pushes anterior teeth labially, creating anterior spacing and open bite."),
+q(220,"Chronic cigarette smoking impacts oral tissues by:",[{id:"A",text:"Accelerating the physiological remineralization of enamel"},{id:"B",text:"Causing oral keratosis, leukoplakia, tooth staining, altered taste, and decreased local immunity"},{id:"C",text:"Inducing palmoplantar hyperkeratosis"},{id:"D",text:"Doubling salivary immunoglobulins"}],"B","Smoking irritates mucosa (keratosis/leukoplakia), deposits tar stains, numbs taste receptors, and impairs oral immunity."),
+q(221,"An alcoholic patient prescribed Metronidazole (Flagyl) must be warned of a severe disulfiram-like reaction characterized by:",[{id:"A",text:"Complete numbness of the lower lip"},{id:"B",text:"Flushing, sweating, palpitations, headache, nausea, and hypotension"},{id:"C",text:"Sudden tooth fracture"},{id:"D",text:"Rapid formation of supernumerary teeth"}],"B","Metronidazole inhibits acetaldehyde dehydrogenase; alcohol ingestion causes acetaldehyde accumulation, inducing acute flushing and tachycardia."),
+q(222,"Why do chronic alcoholic patients present increased risks during General Anesthesia?",[{id:"A",text:"They have an abnormally high risk of local enamel fractures"},{id:"B",text:"They may possess higher tolerance to anesthetic agents and are prone to prolonged, profound hypotensive episodes"},{id:"C",text:"General anesthesia cannot be administered to anyone who drinks wine"},{id:"D",text:"Alcohol converts anesthetic agents into pure cortisone"}],"B","Hepatic enzyme induction alters anesthetic requirements, while autonomic instability causes dangerous intraoperative hypotension."),
+q(223,"What combined deleterious effect occurs when excessive alcohol consumption is paired with heavy cigarette smoking?",[{id:"A",text:"The risk of caries drops to zero"},{id:"B",text:"Alcohol acts as a solvent that intensifies the local penetration and carcinogenic effects of nicotine and tobacco carcinogens"},{id:"C",text:"It prevents leukoplakia completely"},{id:"D",text:"It reverses periodontal bone loss"}],"B","Alcohol increases mucosal permeability, synergistically enhancing the penetration of potent tobacco carcinogens."),
+q(224,"Which sport is explicitly mentioned as carrying high risks for dental and facial trauma?",[{id:"A",text:"Chess"},{id:"B",text:"Boxing, hockey, and handball"},{id:"C",text:"Long-distance walking"},{id:"D",text:"Table tennis"}],"B","Contact sports like boxing, hockey, and handball carry elevated risks of direct maxillofacial injuries and crown fractures."),
+q(225,"A patient's negative comments regarding a previous dentist often indicate:",[{id:"A",text:"The patient has supernumerary teeth"},{id:"B",text:"Potential attitude problems, such as an unsatisfactory dentist-patient relationship or resentment over treatment costs"},{id:"C",text:"High likelihood of hereditary telangiectasia"},{id:"D",text:"Complete lack of clotting Factor VIII"}],"B","Hostile critiques of former clinicians often uncover patient compliance issues, unrealistic demands, or financial friction."),
+q(226,"What is the benefit of obtaining recent pre-existing panoramic radiographs from a patient's previous dental clinic?",[{id:"A",text:"It eliminates the need for physical dental examination"},{id:"B",text:"It avoids unnecessary repeated radiation exposure for the patient if the films are diagnostically adequate"},{id:"C",text:"It guarantees the patient has no systemic illnesses"},{id:"D",text:"It allows the dentist to skip medical history taking"}],"B","Valid previous radiographs maintain ALARA radiation principles by preventing redundant diagnostic X-ray exposure."),
+q(227,"Chronic cheek and lip biting habits represent mechanical microtrauma that may lead to:",[{id:"A",text:"Primary herpetic gingivostomatitis"},{id:"B",text:"Frictional keratosis, leukoplakia, and potentially malignant transformation"},{id:"C",text:"Papillon-Lefèvre syndrome"},{id:"D",text:"Amelogenesis imperfecta"}],"B","Repetitive mechanical tissue irritation induces hyperkeratosis that can advance to precancerous or neoplastic changes."),
+q(228,"In evaluating dental caries risk within personal habits, the clinician must assess:",[{id:"A",text:"Only the amount of sugar eaten at night"},{id:"B",text:"Both the total amount of sugar and the frequency of fermentable carbohydrate intake"},{id:"C",text:"Strictly the sodium chloride content of meals"},{id:"D",text:"The temperature of solid foods consumed"}],"B","Caries pathogenesis is heavily governed by the frequency of sugar exposure sustaining prolonged acidic plaque pH."),
+q(229,"If an individual works closely with cattle and livestock, the dentist should have heightened clinical awareness for:",[{id:"A",text:"Hereditary hemorrhagic telangiectasia"},{id:"B",text:"Actinomycosis and specific zoonotic occupational exposures"},{id:"C",text:"Amelogenesis imperfecta"},{id:"D",text:"Dentin dysplasia type II"}],"B","Agricultural work with livestock is an occupational factor predisposing to specific infectious exposures like actinomycosis."),
+q(230,"A patient presenting with severe early childhood enamel breakdown affecting all teeth, with a parent displaying identical enamel loss, has:",[{id:"A",text:"Symptomatic dental care"},{id:"B",text:"Amelogenesis imperfecta"},{id:"C",text:"Frictional biting keratosis"},{id:"D",text:"Acute necrotizing ulcerative gingivitis"}],"B","Widespread developmental enamel defects across multiple generations characterize hereditary amelogenesis imperfecta."),
+q(231,"Which of the following is considered a component of \"Good Habits\" regarding oral health?",[{id:"A",text:"High frequency sucrose intake"},{id:"B",text:"Daily effective toothbrushing, proper brushing technique, and dental flossing"},{id:"C",text:"Clenching teeth during stressful work tasks"},{id:"D",text:"Routine nocturnal mouth breathing"}],"B","Meticulous brushing, proper technique, and interdental flossing constitute positive oral hygiene practices."),
+q(232,"In Social History, an actor or television presenter consulting a dentist is most likely to prioritize:",[{id:"A",text:"Removable acrylic partial dentures with metal clasps"},{id:"B",text:"Cosmetic dental treatments, aesthetic alignment, and tooth bleaching"},{id:"C",text:"Extraction of all anterior teeth"},{id:"D",text:"Wearing an orthodontic headgear during filming"}],"B","High-visibility public occupations place heavy professional demand on cosmetic dental appearance and smile esthetics."),
+q(233,"How can severe emotional and social stress influence the oral cavity?",[{id:"A",text:"By causing direct genetic mutation of ameloblasts"},{id:"B",text:"By precipitating or exaggerating psychosomatic oral conditions, such as lichen planus, aphthae, or burning mouth"},{id:"C",text:"By preventing calculus formation"},{id:"D",text:"By increasing clotting Factor VIII levels tenfold"}],"B","Psychological stress suppresses immunity and triggers neurogenic inflammation, flaring diseases like lichen planus."),
+q(234,"A history of excessive alcohol abuse frequently results in which systemic deficiency that affects oral health?",[{id:"A",text:"Severe hypercalcemia"},{id:"B",text:"Vitamin B-complex deficiency, neutropenia, and reduced resistance to infection"},{id:"C",text:"Complete calcification of salivary glands"},{id:"D",text:"Excess production of prothrombin"}],"B","Alcoholism causes poor nutrient intake and liver damage, leading to B-vitamin exhaustion and immunosuppressive neutropenia."),
+q(235,"What is the diagnostic importance of Family History regarding Candidal infection?",[{id:"A",text:"Candida is an autosomal dominant genetic condition"},{id:"B",text:"Candidal infection can be transmitted directly from mother to infant during nursing or birth"},{id:"C",text:"Candida causes Papillon-Lefèvre syndrome"},{id:"D",text:"Candidiasis cannot occur in families"}],"B","Candida is a communicable fungal pathogen capable of vertical transmission from mother to newborn."),
+q(236,"A patient who wears a nocturnal acrylic splint (night guard) most likely has a past dental history of:",[{id:"A",text:"Orthodontic space management"},{id:"B",text:"Temporomandibular joint (TMJ) therapy or severe bruxism management"},{id:"C",text:"Multiple surgical cyst enucleations"},{id:"D",text:"Chemical tooth whitening therapy"}],"B","Occlusal splints and night guards are therapeutic appliances for bruxism and temporomandibular joint pain."),
+q(237,"Which hereditary dental disease leads to opalescent, amber-colored teeth with obliterated pulp chambers on dental radiographs?",[{id:"A",text:"Dentinogenesis imperfecta"},{id:"B",text:"Enamel caries"},{id:"C",text:"Dental fluorosis"},{id:"D",text:"Koplik's stomatitis"}],"A","Dentinogenesis imperfecta is an inherited dentin flaw causing translucent discoloration and early pulpal obliteration."),
+q(238,"Severe attrition, masticatory muscle fatigue, and morning headaches in a corporate manager are most likely caused by:",[{id:"A",text:"Severe symptomatic dental care"},{id:"B",text:"Clenching and bruxism habits driven by stress"},{id:"C",text:"Low sugar dietary profile"},{id:"D",text:"Exposure to actinomycosis"}],"B","High-stress clenching and nocturnal grinding cause progressive incisal wear, masseter fatigue, and tension headaches."),
+q(239,"The presence of Supernumerary teeth in a patient and their siblings is classified under:",[{id:"A",text:"Oral hereditary diseases"},{id:"B",text:"Negative dental treatment experiences"},{id:"C",text:"Occupational environmental exposures"},{id:"D",text:"Psychogenic habit disorders"}],"A","Supernumerary teeth (hyperdontia) possess a well-documented hereditary and genetic etiology."),
+q(240,"If an orthodontic patient demonstrates poor oral hygiene during active fixed appliance therapy, the dentist must warn of:",[{id:"A",text:"High risk of rapid decalcification (\"white spot\" lesions) and hyperplastic gingivitis"},{id:"B",text:"Amelogenesis imperfecta"},{id:"C",text:"Hereditary hemorrhagic telangiectasia"},{id:"D",text:"Conversion of teeth to deciduous dentition"}],"A","Orthodontic brackets trap plaque; neglect during therapy causes rapid enamel demineralization and gingival hyperplasia."),
+q(241,"What is the clinical value of asking about a patient's \"Level of Education\" in Social History?",[{id:"A",text:"To decide whether to charge higher fees for treatment"},{id:"B",text:"To tailor communication, educational explanations, and oral hygiene instruction to their comprehension level"},{id:"C",text:"To determine if local anesthesia is medically permitted"},{id:"D",text:"To verify their genetic inheritance patterns"}],"B","Clinicians adapt explanations and technical instructions to match the patient's educational background and health literacy."),
+q(242,"A patient with severe periodontal destruction who reports that both their father and grandfather lost all teeth before age 25 suggests:",[{id:"A",text:"Familial/hereditary susceptibility to aggressive periodontitis"},{id:"B",text:"High dietary salt intake across generations"},{id:"C",text:"Universal allergy to dental handpieces"},{id:"D",text:"Normal physiological aging of oral bone"}],"A","Premature tooth loss across generations strongly indicates inherited immune defects predisposing to aggressive periodontitis."),
+q(243,"Why should the type of toothbrush and toothbrushing method be evaluated in Personal Habits?",[{id:"A",text:"Hard bristled brushes and aggressive horizontal scrubbing cause cervical tooth abrasion and gingival recession"},{id:"B",text:"All toothbrushes cause irreversible pulp necrosis"},{id:"C",text:"Electric brushes neutralize local anesthetic drugs"},{id:"D",text:"Toothbrushing habits dictate systemic hemoglobin levels"}],"A","Traumatic brushing techniques and abrasive bristles produce non-carious cervical lesions and soft tissue recession."),
+q(244,"A patient reporting recurrent episodes of severe epistaxis and bleeding upon gentle oral probing, whose parent had identical nosebleeds, likely has:",[{id:"A",text:"Amelogenesis imperfecta"},{id:"B",text:"Hereditary Hemorrhagic Telangiectasia"},{id:"C",text:"Peutz-Jeghers syndrome"},{id:"D",text:"Lichen planus"}],"B","Familial recurrent nosebleeds combined with mucocutaneous bleeding are diagnostic of Hereditary Hemorrhagic Telangiectasia."),
+q(245,"In Social History, determining a patient's \"Financial Status\" is necessary to:",[{id:"A",text:"Refuse any emergency pain relief to low-income patients"},{id:"B",text:"Formulate a realistic, feasible treatment plan that the patient can afford and maintain"},{id:"C",text:"Report their income to regulatory health boards"},{id:"D",text:"Determine if the patient has a bleeding disorder"}],"B","Practical treatment planning requires aligning complex rehabilitations with the patient's financial realities."),
+q(246,"What oral problem can arise in musicians who play wind or brass instruments?",[{id:"A",text:"Amelogenesis imperfecta"},{id:"B",text:"Localized tooth displacement, incisal edge wear, and temporomandibular strain"},{id:"C",text:"Hereditary intestinal polyposis"},{id:"D",text:"Massive hyperkeratosis of the palms"}],"B","Instrument mouthpieces exert mechanical loads on anterior teeth and demand intense circumoral and TMJ posturing."),
+q(247,"A patient presents with thickened, calloused, white hyperkeratotic patches on the inner aspect of the lower lip. The clinician should suspect:",[{id:"A",text:"Habitual lip biting or sucking (frictional keratosis)"},{id:"B",text:"Primary herpetic gingivostomatitis"},{id:"C",text:"Papillon-Lefèvre syndrome"},{id:"D",text:"Hereditary dentinogenesis imperfecta"}],"A","Chronic mechanical nibbling on lip mucosa produces localized protective frictional hyperkeratosis."),
+q(248,"Which family-transmitted infectious disease should a dentist be particularly cautious about regarding airborne transmission?",[{id:"A",text:"Tuberculosis (TB)"},{id:"B",text:"Dentin dysplasia"},{id:"C",text:"Peutz-Jeghers syndrome"},{id:"D",text:"Supernumerary teeth"}],"A","Active pulmonary tuberculosis is transmitted via infectious airborne aerosols generated during coughing or dental care."),
+q(249,"How does excessive alcohol consumption directly complicate routine tooth extractions?",[{id:"A",text:"Alcohol strengthens alveolar bone density"},{id:"B",text:"Alcohol-induced liver impairment reduces clotting factor synthesis, leading to prolonged surgical bleeding"},{id:"C",text:"Alcohol eliminates post-operative bacteremias"},{id:"D",text:"Alcohol causes immediate ankylosis of root tips"}],"B","Hepatocellular dysfunction impairs prothrombin and clotting factor synthesis, causing intra- and post-operative bleeding."),
+q(250,"Congenital absence of teeth (hypodontia/oligodontia) documented in a family tree is classified as:",[{id:"A",text:"An acquired personal habit"},{id:"B",text:"An oral hereditary disease / condition"},{id:"C",text:"A negative dental treatment reaction"},{id:"D",text:"A complication of high sugar intake"}],"B","Congenital tooth agenesis follows genetic transmission patterns and is classified under oral hereditary conditions."),
+q(251,"A patient with a history of fainting during previous dental injections should be managed by:",[{id:"A",text:"Administering injections while the patient is standing"},{id:"B",text:"Placing the patient in a supine/semi-supine position, calming anxiety, and administering local anesthesia smoothly"},{id:"C",text:"Banning the use of all local anesthetics forever"},{id:"D",text:"Doubling their oral carbohydrate intake immediately before injection"}],"B","Supine positioning preserves cerebral perfusion, preventing vasovagal pooling and syncope during intraoral injections."),
+q(252,"Missing teeth documented during a dental history require the clinician to determine:",[{id:"A",text:"Only the brand of toothpaste used when the tooth was lost"},{id:"B",text:"The specific reason for tooth loss and time of removal"},{id:"C",text:"The patient's exact white blood cell count at that time"},{id:"D",text:"Whether the missing tooth was replaced by a deciduous tooth"}],"B","Uncovering why and when teeth were lost illuminates past disease activity, bone loss, and prognostic risk."),
+q(253,"Why is evaluating the quality and age of existing dental restorations important in past dental history?",[{id:"A",text:"It indicates the durability of past work, patient oral hygiene maintenance, and prognosis of future restorations"},{id:"B",text:"Older restorations always become malignant after five years"},{id:"C",text:"Amalgam restorations cause hereditary telangiectasia"},{id:"D",text:"It eliminates the need for future toothbrushing"}],"A","Restoration performance reflects practitioner technique, patient hygiene compliance, and restorative longevity."),
+q(254,"A patient whose religious beliefs prohibit blood transfusions presents for major orthognathic surgery. This information belongs to:",[{id:"A",text:"Family history of genetic anomalies"},{id:"B",text:"Social History (Religion/Beliefs relevant to treatment planning)"},{id:"C",text:"Personal oral hygiene habits"},{id:"D",text:"Past dental care frequency"}],"B","Religious and cultural values impacting surgical options and blood products are core elements of social history."),
+q(255,"What clinical problem can result from prolonged, vigorous tongue thrusting in an adult?",[{id:"A",text:"Rapid remineralization of anterior enamel"},{id:"B",text:"Inability to close anterior teeth together (anterior open bite) and speech alterations"},{id:"C",text:"Palmoplantar hyperkeratosis"},{id:"D",text:"Obliteration of dental pulp chambers"}],"B","Interposing the tongue between incisors during deglutition maintains an open bite and distorts sibilant sounds."),
+q(256,"A patient who underwent scaling and root planing six months ago and returns regularly every 3 months demonstrates:",[{id:"A",text:"Symptomatic dental care"},{id:"B",text:"Routine / preventive periodontal maintenance care"},{id:"C",text:"Episodic dental neglect"},{id:"D",text:"Negative dental experience"}],"B","Scheduled, regular follow-up visits for periodontal health constitute ideal routine preventive dental care."),
+q(257,"Why must a history of fractured teeth during previous extractions be documented?",[{id:"A",text:"It alerts the surgeon to dense bone, fragile roots, or ankylosis, allowing surgical extraction planning"},{id:"B",text:"It proves the previous dentist was incompetent"},{id:"C",text:"It indicates the patient has an allergy to local anesthetics"},{id:"D",text:"It requires immediate full mouth clearance"}],"A","Prior root fractures signal anatomical hazards that warrant proactive surgical flap planning."),
+q(258,"A parent brings a 4-year-old child with rampant severe dental caries affecting all primary teeth. Inquiry into feeding habits reveals:",[{id:"A",text:"Strict adherence to water only in bedtime bottles"},{id:"B",text:"Frequent nursing or sleeping with a bottle containing milk, formula, or sugary liquids"},{id:"C",text:"Routine brushing with fluoridated toothpaste twice daily"},{id:"D",text:"Excessive intake of green vegetables"}],"B","Nocturnal bottle feeding pools carbohydrates around teeth, fueling rampant early childhood caries."),
+q(259,"What oral mucosal change is directly attributed to chronic reverse smoking or heavy pipe smoking?",[{id:"A",text:"Koplik's spots"},{id:"B",text:"Nicotinic stomatitis (keratosis of the hard palate with inflamed minor salivary duct orifices)"},{id:"C",text:"Palmoplantar keratosis"},{id:"D",text:"Hamartomatous small bowel polyposis"}],"B","Thermal and chemical tobacco smoke on the hard palate produces diffuse palatal keratosis with red, inflamed ductal openings."),
+q(260,"Which habit is recognized as causing premature, severe tooth surface wear without necessarily causing tooth mobility or gum disease?",[{id:"A",text:"Clenching"},{id:"B",text:"Daily interdental flossing"},{id:"C",text:"Mouth rinsing with warm water"},{id:"D",text:"Mild tongue thrusting"}],"A","Clenching generates tremendous static vertical loads, fracturing enamel prisms and causing occlusal wear without mobility."),
+q(261,"A patient with a history of allergy to an amide local anesthetic requires:",[{id:"A",text:"Administration of double the normal anesthetic dose"},{id:"B",text:"Allergy testing, selection of an alternative anesthetic class or non-cross-reacting agent, or general anesthesia"},{id:"C",text:"Immediate extraction without any anesthesia"},{id:"D",text:"Intramuscular metronidazole administration"}],"B","Proven local anesthetic allergies demand structural class switching, formal testing, or general anesthesia."),
+q(262,"Why should the duration of past orthodontic treatment be recorded?",[{id:"A",text:"Excessive treatment duration can be associated with external apical root resorption and periodontal breakdown"},{id:"B",text:"Long orthodontic treatment eliminates the need for retainers"},{id:"C",text:"Orthodontic appliances permanently prevent dental caries"},{id:"D",text:"It determines the patient's genetic profile"}],"A","Prolonged active orthodontic mechanics increase the biological risk of irreversible apical root resorption."),
+q(263,"When evaluating a fixed bridge that has been in service for 15 years, the dentist must evaluate:",[{id:"A",text:"Margin integrity, recurrent decay, periodontal health of abutments, and occlusal comfort"},{id:"B",text:"The patient's childhood diseases"},{id:"C",text:"The presence of Koplik's spots on the palate"},{id:"D",text:"The number of children the patient has"}],"A","Aging fixed prostheses require careful screening for cement washout, margin caries, and abutment bone loss."),
+q(264,"A ballet dancer or gymnast presenting with facial muscle spasm and TMJ tenderness may be exhibiting:",[{id:"A",text:"Occupational actinomycosis"},{id:"B",text:"Stress-induced clenching, bruxism, and intense postural physical strain"},{id:"C",text:"Papillon-Lefèvre syndrome"},{id:"D",text:"Hereditary telangiectasia"}],"B","Rigorous aesthetic athletic disciplines induce intense physical and psychological stress, manifesting in jaw clenching."),
+q(265,"What is the consequence of failing to replace an extracted permanent first molar in an adult?",[{id:"A",text:"Immediate generalized amelogenesis imperfecta"},{id:"B",text:"Drifting, tilting of adjacent teeth, super-eruption of the opposing molar, and occlusal disharmony"},{id:"C",text:"Development of small intestinal polyps"},{id:"D",text:"Permanent loss of facial tactile sensation"}],"B","Unrestored edentulous gaps allow tipping of neighboring teeth and extrusion of opposing units, destabilizing the arch."),
+q(266,"A patient who reports extensive alcohol abuse and takes antibiotics that alter hepatic metabolism is at heightened risk for:",[{id:"A",text:"Hypoglycemia and profound metabolic instability"},{id:"B",text:"Immediate dental enamel hypercalcification"},{id:"C",text:"Reversal of all previous dental restorations"},{id:"D",text:"Development of Koplik's spots"}],"A","Combining alcohol abuse with certain antibiotics can precipitate severe hypoglycemic reactions."),
+q(267,"What dental appliance is used as a therapeutic intervention for a patient with nocturnal bruxism?",[{id:"A",text:"Fixed orthodontic rapid palatal expander"},{id:"B",text:"Occlusal splint / Night guard"},{id:"C",text:"Full-arch ceramic bridge"},{id:"D",text:"Lingual arch space maintainer"}],"B","Night guards absorb nocturnal forces, protecting dental surfaces and relaxing hyperactive masticatory muscles."),
+q(268,"Why is a patient's \"Marital Status and Number of Children\" noted in Social History?",[{id:"A",text:"It is mandatory for dental billing codes"},{id:"B",text:"It provides insight into the patient's home life, domestic support, emotional stress levels, and scheduling flexibility"},{id:"C",text:"It dictates the type of composite resin selected"},{id:"D",text:"It determines whether a tooth can receive root canal therapy"}],"B","Family structure and domestic responsibilities influence compliance, stress levels, appointment availability, and recovery support."),
+q(269,"The finding of \"Telangiectasias on the lips and tongue\" in a patient with severe recurrent nosebleeds points to:",[{id:"A",text:"Dentinogenesis imperfecta"},{id:"B",text:"Rendu-Osler-Weber syndrome (HHT)"},{id:"C",text:"Peutz-Jeghers syndrome"},{id:"D",text:"Papillon-Lefèvre syndrome"}],"B","Mucocutaneous telangiectasias paired with epistaxis are the definitive clinical signs of Rendu-Osler-Weber syndrome."),
+q(270,"Severe early-onset periodontitis leading to premature loss of both primary and permanent dentition by adolescence is characteristic of:",[{id:"A",text:"Amelogenesis imperfecta"},{id:"B",text:"Papillon-Lefèvre syndrome"},{id:"C",text:"Peutz-Jeghers syndrome"},{id:"D",text:"Hereditary hemorrhagic telangiectasia"}],"B","Papillon-Lefèvre syndrome leads to catastrophic early periodontitis that strips both deciduous and permanent teeth."),
+q(271,"An irregular pattern of dental visits where the patient only attends sporadically without fixed maintenance is termed:",[{id:"A",text:"Episodic dental care"},{id:"B",text:"Symptomatic dental care"},{id:"C",text:"Routine dental care"},{id:"D",text:"Familial care"}],"A","Episodic care describes haphazard, occasional appointments without consistent scheduling or disease control."),
+q(272,"In taking a habit history, chronic biting of hard objects (e.g., pens, needles, ice) can result in:",[{id:"A",text:"Localized incisal notching and micro-fractures of enamel"},{id:"B",text:"Amelogenesis imperfecta"},{id:"C",text:"Hamartomatous polyposis of the colon"},{id:"D",text:"Congenital absence of premolars"}],"A","Habitual biting on rigid objects concentrates heavy stress on incisal edges, causing localized microfractures and notches."),
+q(273,"How does poor oral hygiene directly compromise the success of complex fixed prosthodontic bridges?",[{id:"A",text:"It causes instant corrosion of high noble metals"},{id:"B",text:"Plaque accumulation causes marginal gingivitis, secondary margin caries, and periodontal abutment loss"},{id:"C",text:"It neutralizes the patient's local anesthesia"},{id:"D",text:"It triggers Papillon-Lefèvre syndrome"}],"B","Plaque accumulation at margin lines fosters recurrent caries and bone loss, destroying fixed bridge abutments."),
+q(274,"A patient whose mother and maternal aunts suffer from Type 2 Diabetes has a:",[{id:"A",text:"Classic X-linked recessive genetic anomaly"},{id:"B",text:"Positive familial history for diabetes mellitus"},{id:"C",text:"Congenital absence of teeth"},{id:"D",text:"Negative dental experience"}],"B","Familial clustering of diabetes without simple single-gene Mendelian inheritance constitutes a positive familial history."),
+q(275,"Why should a dentist ask about \"previous surgical procedures in the mouth other than extraction\"?",[{id:"A",text:"To identify past tumors, cysts, biopsies, complications, or tendencies for recurrent tissue pathology"},{id:"B",text:"To check if the patient owns surgical instruments"},{id:"C",text:"To determine the patient's shoe size"},{id:"D",text:"To avoid having to record past dental restorations"}],"A","Past oral surgical resections identify pathologies with high recurrence rates (e.g., ameloblastoma, keratocysts)."),
+q(276,"What is the consequence of severe dental neglect in a patient who only seeks symptomatic care?",[{id:"A",text:"Teeth remain disease-free indefinitely"},{id:"B",text:"Caries and periodontal diseases advance quietly until teeth become non-restorable, requiring emergency extractions"},{id:"C",text:"The patient develops supernumerary teeth"},{id:"D",text:"Enamel becomes thicker and more resistant"}],"B","Symptomatic attendance addresses only acute crises, allowing silent chronic destruction to progress to tooth loss."),
+q(277,"A patient reports that an anterior crown was placed 3 years ago but broke completely off during dinner. The clinician should investigate:",[{id:"A",text:"Familial history of measles"},{id:"B",text:"The adequacy of underlying tooth structure, retention form, presence of core, and heavy occlusal forces"},{id:"C",text:"Occupational actinomycosis"},{id:"D",text:"Congenital hypodontia"}],"B","Early crown debonding or fracture requires biomechanical assessment of the core build-up, ferrule, and occlusal clearance."),
+q(278,"Which oral finding in Personal Habits is heavily associated with long-term uncorrected mouth breathing?",[{id:"A",text:"Severe gingivitis localized to the labial gingiva of the maxillary anterior teeth"},{id:"B",text:"Deep brown melanin pigmentation of the hard palate"},{id:"C",text:"Obliteration of the pulp spaces"},{id:"D",text:"Development of supernumerary bicuspids"}],"A","Mouth breathing specifically dries out the anterior labial gingiva, stripping salivary defense and driving localized inflammation."),
+q(279,"When asking about \"Type of Toothpaste Used,\" the primary diagnostic goal is to confirm whether it:",[{id:"A",text:"Contains therapeutic fluoride to assist in enamel remineralization and caries prevention"},{id:"B",text:"Contains local anesthetic agents"},{id:"C",text:"Contains systemic cortisone"},{id:"D",text:"Was manufactured locally or imported"}],"A","Confirming regular fluoride toothpaste use assesses home remineralization capacity and baseline caries defense."),
+q(280,"A history of childhood Viral Hepatitis in a patient's family member requires the clinician to:",[{id:"A",text:"Refuse any dental treatment permanently"},{id:"B",text:"Verify the viral type, determine carrier status, and enforce strict universal infection control"},{id:"C",text:"Prescribe systemic cortisone before every visit"},{id:"D",text:"Administer high doses of aspirin"}],"B","Clarifying viral hepatitis transmission ensures appropriate biosafety precautions and liver evaluation."),
+q(281,"What oral complication may arise from poorly fitting removable partial dentures worn continuously day and night?",[{id:"A",text:"Denture stomatitis (erythematous candidiasis) and inflammatory papillary hyperplasia"},{id:"B",text:"Amelogenesis imperfecta"},{id:"C",text:"Peutz-Jeghers syndrome"},{id:"D",text:"Hereditary hemorrhagic telangiectasia"}],"A","Continuous denture wear creates an anaerobic, acidic environment ideal for Candida overgrowth and mucosal erythema."),
+q(282,"Which personal habit involves lateral non-functional sliding of teeth that wears down incisal edges and canine tips?",[{id:"A",text:"Clenching"},{id:"B",text:"Bruxism"},{id:"C",text:"Mouth breathing"},{id:"D",text:"Tongue thrusting"}],"B","Bruxism features excursive horizontal grinding movements that flatten incisal edges, canine cusps, and occlusal tables."),
+q(283,"In evaluating Social History, why is a patient's \"Personality Type\" relevant?",[{id:"A",text:"It alters the patient's ABO blood group"},{id:"B",text:"It influences patient anxiety, compliance, pain tolerance, and doctor-patient communication dynamics"},{id:"C",text:"It determines whether dental caries will progress biologically"},{id:"D",text:"It dictates the speed of dental local anesthetic metabolism"}],"B","Personality traits shape treatment acceptance, dental anxiety, coping strategies, and home-care compliance."),
+q(284,"A patient whose family history confirms multiple members with Peutz-Jeghers syndrome should be screened for:",[{id:"A",text:"Recurrent severe epistaxis"},{id:"B",text:"Mucocutaneous melanotic spots and intestinal polyps with risk of intussusception/malignancy"},{id:"C",text:"Loss of the lamina dura"},{id:"D",text:"Complete absence of enamel"}],"B","Peutz-Jeghers combines distinctive facial/mucosal freckling with gastrointestinal polyps carrying malignant potential."),
+q(285,"[CASE 25] A 12-year-old male is brought by his mother for an orthodontic consultation. He exhibits an anterior open bite of 6 mm, extreme labial flaring of upper incisors, and an elevated, calloused thumb on his right hand. The mother states: \"He has sucked his thumb continuously since infancy, especially when watching television or falling asleep.\" How does this habit directly explain the malocclusion?",[{id:"A",text:"The habit caused Papillon-Lefèvre syndrome with bone resorption"},{id:"B",text:"Continuous upward and labial forces from the digit tipped the maxillary incisors while mechanically depressing anterior eruption"},{id:"C",text:"The thumb sucking introduced actinomycosis into the anterior alveolar bone"},{id:"D",text:"The thumb habit converted normal enamel into dentinogenesis imperfecta"}],"B","Prolonged thumb sucking applies prolonged mechanical forces that procline maxillary incisors and physically inhibit vertical alveolar eruption."),
+q(286,"[CASE 26] A 5-year-old girl presents with severe hyperkeratosis, scaling, and erythematous erythema on the palms of her hands and soles of her feet. Intraoral examination reveals severe, generalized gingival inflammation, deep periodontal pockets with suppuration, and extreme mobility of all primary incisors and molars. Radiographs confirm severe generalized \"floating teeth\" bone loss. Her 8-year-old brother lost all his primary teeth by age 4 and is developing loose permanent incisors. The diagnosis is:",[{id:"A",text:"Hereditary Hemorrhagic Telangiectasia"},{id:"B",text:"Papillon-Lefèvre syndrome"},{id:"C",text:"Peutz-Jeghers syndrome"},{id:"D",text:"Amelogenesis imperfecta hypocalcified type"}],"B","Palmoplantar hyperkeratosis paired with precocious, destructive periodontitis affecting primary and secondary teeth defines Papillon-Lefèvre syndrome."),
+q(287,"[CASE 27] A 26-year-old male presents with dark brown, freckle-like pigmentations clustered around his vermilion border, labial mucosa, and nostrils. He mentions that his father had similar facial spots and died of gastrointestinal cancer at age 42. The patient recently experienced abdominal cramping and rectal bleeding. Which syndrome must be investigated?",[{id:"A",text:"Rendu-Osler-Weber syndrome"},{id:"B",text:"Peutz-Jeghers syndrome"},{id:"C",text:"Papillon-Lefèvre syndrome"},{id:"D",text:"Addison's disease"}],"B","Circumoral and labial melanotic macules combined with familial intestinal polyposis and cancer risk are pathognomonic for Peutz-Jeghers syndrome."),
+q(288,"[CASE 28] A 34-year-old software developer presents complaining of frequent morning headaches, dull aching in his temples, and sensitive teeth. Clinical inspection reveals shiny, flat, polished wear facets on the incisal edges of his canines and occlusal surfaces of molars, matching excursive mandibular movements. His masseter muscles are tender and hypertrophied. His partner complains of loud \"crunching and clicking\" sounds coming from his jaw while he sleeps. What is the diagnosis and initial management?",[{id:"A",text:"Clenching managed by full-mouth tooth extractions"},{id:"B",text:"Nocturnal bruxism managed with a custom hard acrylic occlusal splint (night guard)"},{id:"C",text:"Mouth breathing managed by systemic Flagyl therapy"},{id:"D",text:"Tongue thrusting managed by orthognathic surgery"}],"B","Nocturnal eccentric grinding with shiny wear facets and masseter hypertrophy confirms bruxism; an occlusal night guard is first-line therapy."),
+q(289,"[CASE 29] A 42-year-old female presents with sharp, painful sensitivity at the cervical collars of all her premolars and canines. Clinical examination shows deep, V-shaped, wedge-like notched grooves with hard, glassy floors on the facial cervical margins of these teeth, accompanied by 2 mm of gingival recession. Inquiring into personal habits reveals she brushes 4 times daily using an extra-hard bristle brush with aggressive, horizontal sawing strokes. This condition represents:",[{id:"A",text:"Bacterial cervical caries"},{id:"B",text:"Cervical tooth abrasion and gingival recession secondary to traumatic toothbrushing"},{id:"C",text:"Chemical perimylolysis from bulimic vomiting"},{id:"D",text:"Amelogenesis imperfecta"}],"B","Hard toothbrush bristles combined with aggressive horizontal scrubbing mechanically wear away cervical dentin and drive gingival recession."),
+q(290,"[CASE 30] A 55-year-old male with a 30 pack-year history of cigarette smoking and heavy alcohol consumption (4–5 whiskeys daily) presents with a non-healing, painless, firm white-and-red patch (erythroleukoplakia) on the left lateral border of his tongue that has been present for 3 months. When taking social history, how does the clinician assess the biological risk of his combined habits?",[{id:"A",text:"The habits cancel each other out, reducing the risk of cancer"},{id:"B",text:"Alcohol acts as an organic solvent that enhances mucosal permeability, allowing tobacco carcinogens to penetrate deeply"},{id:"C",text:"Smoking completely sterilizes the mouth against alcohol-induced bacteria"},{id:"D",text:"The combination only causes benign dental calculus"}],"B","Tobacco and alcohol act synergistically; alcohol dissolves lipid barriers in mucosa, facilitating deep penetration of tobacco carcinogens."),
+q(291,"[CASE 31] A 19-year-old professional hockey player presents following a violent blow to the face during a match. He was not wearing an athletic mouthguard. Clinical exam shows an intruded upper right central incisor, a coronal fracture involving dentin on the left central incisor, and a deep laceration on his upper lip. In the context of Social History, how should this clinical encounter guide future preventive management?",[{id:"A",text:"Advise him to quit playing sports permanently"},{id:"B",text:"Fabricate a custom, shock-absorbing athletic mouthguard and educate on trauma prevention during athletic activity"},{id:"C",text:"Prescribe long-term systemic corticosteroids"},{id:"D",text:"Extract all remaining anterior teeth to prevent future injuries"}],"B","Contact sports carry high impact risks; custom athletic mouthguards distribute impact forces, preventing tooth fracture and soft-tissue injury."),
+q(292,"[CASE 32] A 28-year-old male presents with severe dental pain on tooth #30. When reviewing his social history, he admits to an 8-year history of intravenous heroin abuse and current participation in a methadone maintenance program. His past dental history includes widespread untreated root caries and chronic dental neglect. When developing a treatment plan, what systemic and biological risks must be prioritized?",[{id:"A",text:"Heightened risk of blood-borne viral infections (HBV, HCV, HIV), altered tolerance to analgesics, and venous collapse"},{id:"B",text:"Amelogenesis imperfecta and palmoplantar hyperkeratosis"},{id:"C",text:"Immediate risk of developing Peutz-Jeghers intestinal polyps"},{id:"D",text:"Hypoplasia of all permanent molar teeth"}],"A","IV drug use strongly elevates transmission risk of blood-borne viruses (Hepatitis B/C, HIV) and alters analgesic pharmacological requirements."),
+q(293,"[CASE 33] A 60-year-old cattle rancher presents with a chronic, slowly enlarging, indurated, painless mass on his right submandibular region with multiple cutaneous sinus tracts discharging yellowish granules (\"sulfur granules\"). Radiographs show mild cortical erosion of the mandibular border. Considering his occupational history in Social History, this condition represents:",[{id:"A",text:"Occupational actinomycosis secondary to livestock exposure and trauma"},{id:"B",text:"Hereditary hemorrhagic telangiectasia"},{id:"C",text:"Acute dentoalveolar abscess secondary to mouth breathing"},{id:"D",text:"Amelogenesis imperfecta"}],"A","Working with cattle and livestock is an occupational risk factor for cervicofacial actinomycosis presenting with draining sinus tracts."),
+q(294,"[CASE 34] A 38-year-old female presents with severe pain and bleeding from her gums. She reports that 3 weeks ago her husband was diagnosed with an aggressive malignancy, and she has been working 16 hours a day while caring for her three young children. Clinical inspection reveals punched-out, crater-like ulcerations on her interdental papillae covered with a necrotic pseudomembrane, intense halitosis, and bleeding upon touch. How did her social history directly impact this presentation?",[{id:"A",text:"Severe emotional stress and physical exhaustion triggered acute necrotizing ulcerative gingivitis (ANUG)"},{id:"B",text:"Financial strain directly mutated her ameloblasts"},{id:"C",text:"The emotional stress caused Papillon-Lefèvre syndrome"},{id:"D",text:"Lack of sleep caused immediate calcification of salivary glands"}],"A","Severe physical exhaustion, acute psychological stress, and reduced oral hygiene are well-established predisposing triggers for ANUG."),
+q(295,"[CASE 35] A 45-year-old patient who has worn an upper acrylic complete denture for 8 years presents complaining of burning and redness on the roof of his mouth. He admits: \"I haven't taken this denture out of my mouth in four years—I sleep with it every night and just rinse it under the tap once a week.\" The palatal mucosa shows diffuse, bright erythema restricted precisely to the denture-bearing outline. What is the diagnosis and management?",[{id:"A",text:"Acute herpetic gingivostomatitis managed by acyclovir"},{id:"B",text:"Denture stomatitis (Candida-associated) managed by denture hygiene, removing appliance at night, and topical antifungals"},{id:"C",text:"Amelogenesis imperfecta managed by surgical grafting"},{id:"D",text:"Hereditary hemorrhagic telangiectasia managed by factor infusions"}],"B","Continuous 24-hour denture wear and poor appliance hygiene create an anaerobic incubator for Candida, producing denture stomatitis."),
+q(296,"[CASE 36] A 16-year-old girl is brought for evaluation of generalized tooth discoloration. Her teeth appear translucent, opalescent, and brownish-blue. Radiographs reveal bulbous crowns, marked cervical constriction, and completely obliterated pulp chambers and root canals across her entire dentition. Her father and paternal grandmother have identical translucent teeth with early wear. The diagnosis is:",[{id:"A",text:"Amelogenesis imperfecta"},{id:"B",text:"Dentinogenesis imperfecta"},{id:"C",text:"Dental fluorosis"},{id:"D",text:"Severe tetracycline staining"}],"B","Opalescent brownish teeth, bulbous crowns, and obliterated pulp chambers in an autosomal dominant pattern define dentinogenesis imperfecta."),
+q(297,"[CASE 37] A 30-year-old male presents with multiple smooth, round, red patches on the dorsum of his tongue with elevated, keratotic white-yellow margins. The patches heal and migrate to different areas of the tongue over days to weeks. His mother and sister have identical tongue lesions, and all of them note mild burning when eating acidic or spicy foods. This condition represents:",[{id:"A",text:"Squamous cell carcinoma"},{id:"B",text:"Geographic tongue (benign migratory glossitis) with a familial background"},{id:"C",text:"Primary herpetic gingivostomatitis"},{id:"D",text:"Dentin dysplasia"}],"B","Migratory red patches with white circulating borders and a familial tendency represent geographic tongue (benign migratory glossitis)."),
+q(298,"[CASE 38] A 21-year-old male presents with recurrent episodes of severe spontaneous bleeding from his tongue and gums that require prolonged local pressure. He has experienced severe, frequent nosebleeds since childhood. Examination reveals multiple small, bright red, spider-like vascular macules on his lips, anterior tongue, and nasal mucosa that blanch upon pressure with a glass slide (diascopy). His mother and grandfather had identical recurrent epistaxis. The diagnosis is:",[{id:"A",text:"Hemophilia A"},{id:"B",text:"Hereditary Hemorrhagic Telangiectasia (Rendu-Osler-Weber syndrome)"},{id:"C",text:"Peutz-Jeghers syndrome"},{id:"D",text:"Papillon-Lefèvre syndrome"}],"B","Multiple mucocutaneous telangiectasias that blanch on pressure, paired with familial epistaxis, confirm Hereditary Hemorrhagic Telangiectasia."),
+q(299,'[CASE 39] A 24-year-old female presents for a dental check-up. She states: "Every dentist I have ever seen has been terrible, incompetent, and greedy. The last dentist ruined my front teeth, charged me an outrageous fee, and I refuse to pay anyone who doesn\'t guarantee their work forever." How should the clinician professionally interpret this statement in Past Dental History?',[{id:"A",text:"The patient has an inherited coagulopathy"},{id:"B",text:"The patient demonstrates negative dental treatment attitudes, signaling potential doctor-patient friction and compliance challenges"},{id:"C",text:"The patient has supernumerary teeth"},{id:"D",text:"The clinician should provide immediate treatment free of charge"}],"B","Extreme hostility toward prior practitioners reveals deep-seated attitude problems, unrealistic expectations, and poor rapport potential."),
+q(300,"[CASE 40] A 50-year-old male with a history of alcohol abuse presents with severe toothache on tooth #18. The dentist diagnoses acute irreversible pulpitis and prescribes a 5-day course of Metronidazole (Flagyl) 500 mg TID along with analgesics. The patient drinks three beers that evening to help with the toothache. Within 30 minutes, he develops severe facial flushing, pounding headache, profuse sweating, chest palpitations, and severe nausea with vomiting. This reaction occurred because:",[{id:"A",text:"Metronidazole caused an allergic anaphylactic shock"},{id:"B",text:"Metronidazole inhibits acetaldehyde dehydrogenase, producing a disulfiram-like toxic reaction with alcohol"},{id:"C",text:"The alcohol permanently dissolved his enamel rods"},{id:"D",text:"The patient developed sudden-onset thyrotoxic crisis"}],"B","Metronidazole blocks alcohol metabolism at the acetaldehyde stage, causing toxic accumulation that triggers severe disulfiram reactions.")
+];
+
+const state = {
+  currentSet: null,
+  questions: [],
+  currentIndex: 0,
+  answers: {},
+  startTime: null,
+  endTime: null,
+  timerStart: null,
+  timerInterval: null,
+  timeLeft: 60,
+  answered: false,
+  reviewFilter: 'all',
+  previousCorrectPosition: -1
+};
+
+const $ = id => document.getElementById(id);
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function shuffleWithBalance(options, correctId, previousCorrectPosition) {
+  let shuffled = shuffle(options);
+  let correctIndex = shuffled.findIndex(opt => opt.id === correctId);
+  
+  if (correctIndex === previousCorrectPosition && shuffled.length > 1) {
+    let swapIndex = (correctIndex + 1) % shuffled.length;
+    if (swapIndex === previousCorrectPosition) {
+      swapIndex = (correctIndex + 2) % shuffled.length;
+    }
+    [shuffled[correctIndex], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[correctIndex]];
+    correctIndex = shuffled.findIndex(opt => opt.id === correctId);
+  }
+  
+  return { shuffled, correctIndex };
+}
+
+function renderHome(){
+  const grid = $('setsGrid');
+  grid.innerHTML = '';
+  SETS.forEach(set=>{
+    const saved = loadProgress(set.id);
+    const card = document.createElement('div');
+    card.className = 'set-card';
+    card.innerHTML = `
+      <span class="set-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Set ${set.id}
+      </span>
+      <div class="set-title">${set.title}</div>
+      <div class="set-desc">${set.desc}</div>
+      <div class="set-meta">
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 60s/question</span>
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> ${set.questions.length} questions</span>
+      </div>
+      <div class="set-actions">
+        <button class="btn btn-primary" data-start="${set.id}">Start Quiz</button>
+        ${saved ? `<button class="btn btn-secondary" data-review="${set.id}">Review</button>` : ''}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('[data-start]').forEach(b=>{
+    b.addEventListener('click',()=>startQuiz(parseInt(b.dataset.start)));
+  });
+  grid.querySelectorAll('[data-review]').forEach(b=>{
+    b.addEventListener('click',()=>showResults(parseInt(b.dataset.review)));
+  });
+}
+
+function startQuiz(setId){
+  const set = SETS.find(s=>s.id===setId);
+  if(!set) return;
+  state.currentSet = set;
+  state.questions = shuffle(set.questions);
+  state.currentIndex = 0;
+  state.answers = {};
+  state.startTime = Date.now();
+  state.endTime = null;
+  state.previousCorrectPosition = -1;
+  showScreen('quiz');
+  $('quizSetLabel').textContent = `Set ${setId}`;
+  $('qTotal').textContent = state.questions.length;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = state.questions[state.currentIndex];
+  state.answered = false;
+  state.timeLeft = 60;
+  
+  $('qCurrent').textContent = state.currentIndex+1;
+  $('qLabel').textContent = `Question ${state.currentIndex+1}`;
+  $('qText').textContent = q.text;
+  
+  const pct = ((state.currentIndex)/state.questions.length)*100;
+  $('progressFill').style.width = pct+'%';
+  
+  const { shuffled, correctIndex } = shuffleWithBalance(q.options, q.correctId, state.previousCorrectPosition);
+  const letters = 'ABCDEFGH'.split('');
+  
+  const list = $('optionsList');
+  list.innerHTML = '';
+  shuffled.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.dataset.originalId = opt.id;
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span class="option-text">${opt.text}</span>`;
+    btn.addEventListener('click',()=>selectAnswer(btn,opt.id));
+    list.appendChild(btn);
+  });
+  
+  $('feedbackWrap').innerHTML = '';
+  
+  const nextBtn = $('nextBtn');
+  nextBtn.disabled = true;
+  if(state.currentIndex === state.questions.length-1){
+    nextBtn.innerHTML = `Finish Quiz <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
+  } else {
+    nextBtn.innerHTML = `Next <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>`;
+  }
+  
+  state.previousCorrectPosition = correctIndex;
+  startTimer();
+}
+
+function startTimer(){
+  stopTimer();
+  state.timerStart = Date.now();
+  const CIRC = 2 * Math.PI * 26;
+  const ring = $('timerRing');
+  const circle = $('timerCircle');
+  const text = $('timerText');
+  circle.style.strokeDasharray = CIRC;
+  
+  state.timerInterval = setInterval(()=>{
+    const elapsed = (Date.now() - state.timerStart)/1000;
+    const remaining = Math.max(0, 60 - elapsed);
+    state.timeLeft = remaining;
+    text.textContent = Math.ceil(remaining);
+    const offset = CIRC * (1 - remaining/60);
+    circle.style.strokeDashoffset = offset;
+    
+    ring.classList.remove('warning','danger');
+    if(remaining <= 10) ring.classList.add('danger');
+    else if(remaining <= 20) ring.classList.add('warning');
+    
+    if(remaining <= 0){
+      stopTimer();
+      handleTimeout();
+    }
+  }, 200);
+}
+
+function stopTimer(){
+  if(state.timerInterval){
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+
+function selectAnswer(btn, originalId){
+  if(state.answered) return;
+  state.answered = true;
+  stopTimer();
+  
+  const q = state.questions[state.currentIndex];
+  const isCorrect = originalId === q.correctId;
+  const timeSpent = 60 - state.timeLeft;
+  
+  state.answers[q.id] = {
+    selected: originalId,
+    correct: q.correctId,
+    isCorrect,
+    timedOut: false,
+    timeSpent
+  };
+  
+  document.querySelectorAll('.option').forEach(opt=>{
+    opt.classList.add('locked');
+    const origId = opt.dataset.originalId;
+    if(origId === q.correctId){
+      opt.classList.add('correct');
+    } else if(origId === originalId && !isCorrect){
+      opt.classList.add('incorrect');
+    } else {
+      opt.classList.add('dimmed');
+    }
+  });
+  
+  const fb = $('feedbackWrap');
+  if(isCorrect){
+    fb.innerHTML = `
+      <div class="feedback correct">
+        <div class="feedback-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Correct Answer!
+        </div>
+        <div class="feedback-reason"><strong>Explanation:</strong> ${escapeHtml(q.reason)}</div>
+      </div>
+    `;
+    launchConfetti();
+  } else {
+    fb.innerHTML = `
+      <div class="feedback incorrect">
+        <div class="feedback-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>
+          Incorrect Answer
+        </div>
+        <div class="feedback-reason"><strong>Explanation:</strong> ${escapeHtml(q.reason)}</div>
+      </div>
+    `;
+  }
+  
+  $('nextBtn').disabled = false;
+}
+
+function handleTimeout(){
+  if(state.answered) return;
+  state.answered = true;
+  const q = state.questions[state.currentIndex];
+  
+  state.answers[q.id] = {
+    selected: null,
+    correct: q.correctId,
+    isCorrect: false,
+    timedOut: true,
+    timeSpent: 60
+  };
+  
+  document.querySelectorAll('.option').forEach(opt=>{
+    opt.classList.add('locked','dimmed');
+    if(opt.dataset.originalId === q.correctId){
+      opt.classList.remove('dimmed');
+      opt.classList.add('correct');
+    }
+  });
+  
+  $('feedbackWrap').innerHTML = `
+    <div class="feedback timeout">
+      <div class="feedback-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Time's Up
+      </div>
+      <div class="feedback-reason"><strong>Explanation:</strong> ${escapeHtml(q.reason)}</div>
+    </div>
+  `;
+  
+  $('nextBtn').disabled = false;
+}
+
+$('nextBtn').addEventListener('click',()=>{
+  if(state.currentIndex < state.questions.length-1){
+    state.currentIndex++;
+    renderQuestion();
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else {
+    finishQuiz();
+  }
+});
+
+function finishQuiz(){
+  stopTimer();
+  state.endTime = Date.now();
+  saveProgress(state.currentSet.id);
+  showResults(state.currentSet.id);
+}
+
+function showResults(setId){
+  const set = SETS.find(s=>s.id===setId);
+  const saved = loadProgress(setId);
+  if(!saved) return;
+  
+  const answers = saved.answers;
+  const total = set.questions.length;
+  let correct=0, incorrect=0, timeout=0;
+  set.questions.forEach(q=>{
+    const a = answers[q.id];
+    if(!a){ timeout++; return; }
+    if(a.isCorrect) correct++;
+    else if(a.timedOut) timeout++;
+    else incorrect++;
+  });
+  
+  const pct = Math.round((correct/total)*100);
+  const totalTime = saved.endTime - saved.startTime;
+  const mins = Math.floor(totalTime/60000);
+  const secs = Math.floor((totalTime%60000)/1000);
+  
+  $('resultsTitle').textContent = pct>=70?'Excellent Work!':(pct>=50?'Good Effort!':'Keep Practicing!');
+  $('resultsSubtitle').textContent = `Set ${setId}: ${set.title}`;
+  $('statCorrect').textContent = correct;
+  $('statIncorrect').textContent = incorrect;
+  $('statTimeout').textContent = timeout;
+  $('statTime').textContent = mins>0?`${mins}m ${secs}s`:`${secs}s`;
+  $('scorePct').textContent = pct+'%';
+  
+  const CIRC = 2 * Math.PI * 52;
+  const circle = $('scoreCircle');
+  circle.style.strokeDasharray = CIRC;
+  circle.style.strokeDashoffset = CIRC;
+  setTimeout(()=>{
+    circle.style.strokeDashoffset = CIRC * (1 - pct/100);
+  },100);
+  
+  state.reviewFilter = 'all';
+  document.querySelectorAll('.review-tab').forEach(t=>t.classList.toggle('active',t.dataset.filter==='all'));
+  renderReview(set, answers);
+  
+  showScreen('results');
+}
+
+function renderReview(set, answers){
+  const list = $('reviewList');
+  list.innerHTML = '';
+  const filter = state.reviewFilter;
+  
+  set.questions.forEach((q,idx)=>{
+    const a = answers[q.id];
+    let status = 'timeout';
+    if(a){
+      if(a.isCorrect) status='correct';
+      else if(a.timedOut) status='timeout';
+      else status='incorrect';
+    }
+    
+    if(filter!=='all' && filter!==status) return;
+    
+    const correctOpt = q.options.find(o=>o.id===q.correctId);
+    const yourOpt = a && a.selected ? q.options.find(o=>o.id===a.selected) : null;
+    
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    item.innerHTML = `
+      <div class="review-item-header">
+        <span class="review-qnum">Q${idx+1}</span>
+        <span class="review-status ${status}">${status==='correct'?'Correct':(status==='incorrect'?'Incorrect':'Timed Out')}</span>
+      </div>
+      <div class="review-question">${escapeHtml(q.text)}</div>
+      <div class="review-answers">
+        ${yourOpt?`<div class="your">Your answer: ${escapeHtml(yourOpt.text)}</div>`:'<div class="your">No answer provided</div>'}
+        <div class="correct-ans">Correct: ${escapeHtml(correctOpt.text)}</div>
+      </div>
+      <div class="review-reason"><strong>Explanation:</strong> ${escapeHtml(q.reason)}</div>
+    `;
+    list.appendChild(item);
+  });
+  
+  if(list.children.length===0){
+    list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text-3);font-size:14px">No questions match this filter.</div>';
+  }
+}
+
+document.querySelectorAll('.review-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.review-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    state.reviewFilter = tab.dataset.filter;
+    const set = SETS.find(s=>s.id===state.currentSet?.id || s.id);
+    const saved = loadProgress(parseInt($('resultsSubtitle').textContent.match(/Set (\d)/)?.[1]||1));
+    if(saved) renderReview(SETS.find(s=>s.title===$('resultsSubtitle').textContent.split(': ')[1]), saved.answers);
+  });
+});
+
+$('retryBtn').addEventListener('click',()=>{
+  if(state.currentSet) startQuiz(state.currentSet.id);
+});
+$('homeFromResults').addEventListener('click',()=>{
+  showScreen('home');
+  renderHome();
+});
+
+function showScreen(name){
+  $('homeScreen').style.display = name==='home'?'block':'none';
+  $('quizScreen').classList.toggle('active',name==='quiz');
+  $('resultsScreen').classList.toggle('active',name==='results');
+  window.scrollTo({top:0});
+}
+
+$('homeBtn').addEventListener('click',()=>{
+  if($('quizScreen').classList.contains('active') && !state.endTime){
+    showConfirm('Leave Quiz?','Your current progress will be lost. Are you sure you want to leave?',()=>{
+      stopTimer();
+      showScreen('home');
+      renderHome();
+    });
+  } else {
+    showScreen('home');
+    renderHome();
+  }
+});
+
+function showConfirm(title,text,onConfirm){
+  $('modalTitle').textContent = title;
+  $('modalText').textContent = text;
+  $('confirmModal').classList.add('active');
+  const confirm = $('modalConfirm');
+  const cancel = $('modalCancel');
+  const cleanup = ()=>{
+    $('confirmModal').classList.remove('active');
+    confirm.removeEventListener('click',handleConfirm);
+    cancel.removeEventListener('click',handleCancel);
+  };
+  const handleConfirm = ()=>{ cleanup(); onConfirm(); };
+  const handleCancel = cleanup;
+  confirm.addEventListener('click',handleConfirm);
+  cancel.addEventListener('click',handleCancel);
+}
+
+function saveProgress(setId){
+  try{
+    const data = {
+      setId,
+      answers: state.answers,
+      startTime: state.startTime,
+      endTime: state.endTime || Date.now()
+    };
+    localStorage.setItem('dentalquiz_set_'+setId, JSON.stringify(data));
+  }catch(e){}
+}
+
+function loadProgress(setId){
+  try{
+    const d = localStorage.getItem('dentalquiz_set_'+setId);
+    return d ? JSON.parse(d) : null;
+  }catch(e){ return null; }
+}
+
+function escapeHtml(str){
+  if(!str) return '';
+  return String(str).replace(/[&<>"']/g, c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function launchConfetti(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = $('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#1e5fb4','#3b82f6','#16a34a','#f59e0b','#ec4899','#8b5cf6'];
+  const particles = [];
+  for(let i=0;i<60;i++){
+    particles.push({
+      x: canvas.width/2 + (Math.random()-0.5)*200,
+      y: canvas.height/2,
+      vx: (Math.random()-0.5)*10,
+      vy: (Math.random()-1)*12-4,
+      size: Math.random()*6+3,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      rot: Math.random()*Math.PI*2,
+      vr: (Math.random()-0.5)*0.3,
+      life: 1
+    });
+  }
+  let start = Date.now();
+  function frame(){
+    const elapsed = Date.now()-start;
+    if(elapsed>1800){ ctx.clearRect(0,0,canvas.width,canvas.height); return; }
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.35;
+      p.rot += p.vr;
+      p.life -= 0.008;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(0,p.life);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+      ctx.restore();
+    });
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+renderHome();
+showScreen('home');
+
+window.addEventListener('beforeunload',(e)=>{
+  if($('quizScreen').classList.contains('active') && !state.endTime){
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+</body>
+</html>
